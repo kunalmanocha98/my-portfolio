@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:portfolio/core/navigation/section_navigator.dart';
 import 'package:portfolio/modules/home/bloc/home_bloc.dart';
 import 'package:portfolio/modules/home/state/home_state.dart';
+import 'package:portfolio/modules/personal/ui/hero_section.dart';
 import 'package:portfolio/modules/home/ui/site_footer.dart';
 import 'package:portfolio/modules/home/ui/site_header.dart';
 import 'package:portfolio/modules/home/ui/widget_tree_loader.dart';
@@ -28,7 +29,7 @@ class HomePage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    anchor(SiteSection.top, const SizedBox.shrink()),
+                    anchor(SiteSection.top, const HeroSection()),
                   ],
                 ),
               ),
