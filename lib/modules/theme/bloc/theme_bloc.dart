@@ -9,6 +9,7 @@ class ThemeBloc extends Bloc<ThemeEvent, ThemeState> {
         (event, emit) => emit(state.copyWith(themeMode: event.themeMode)));
     on<ThemeToggleEvent>((event, emit) => emit(state.copyWith(
         themeMode: state.isDark ? ThemeMode.light : ThemeMode.dark)));
-    on<SeedChangedEvent>((event, emit) => emit(state.copyWith(seed: event.seed)));
+    on<SeedChangedEvent>(
+        (event, emit) => emit(state.copyWith(seed: event.seed)));
   }
 }

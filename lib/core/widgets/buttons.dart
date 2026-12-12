@@ -167,9 +167,9 @@ class TextLink extends StatelessWidget {
         cursor: SystemMouseCursors.click,
         builder: (context, hovered) {
           final color = hovered ? c.accentText : (style?.color ?? c.text);
-          return GestureDetector(
+          return InkWell(
             onTap: onTap,
-            behavior: HitTestBehavior.opaque,
+            borderRadius: BorderRadius.circular(6),
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 44),
               child: Row(

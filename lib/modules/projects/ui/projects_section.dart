@@ -36,10 +36,10 @@ class ProjectsSection extends StatelessWidget {
               transitionBuilder: (child, animation) => FadeTransition(
                 opacity: animation,
                 child: SlideTransition(
-                  position: Tween(
-                          begin: const Offset(0, 0.02), end: Offset.zero)
-                      .animate(CurvedAnimation(
-                          parent: animation, curve: Curves.easeOutCubic)),
+                  position:
+                      Tween(begin: const Offset(0, 0.02), end: Offset.zero)
+                          .animate(CurvedAnimation(
+                              parent: animation, curve: Curves.easeOutCubic)),
                   child: child,
                 ),
               ),
@@ -123,8 +123,7 @@ class _ProjectTabs extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(p.name,
-                                style: AppType.display(19, em: -0.01)),
+                            Text(p.name, style: AppType.display(19, em: -0.01)),
                             const SizedBox(height: 4),
                             Text(p.subtitle,
                                 style: AppType.body(13, color: c.muted)),
@@ -206,8 +205,8 @@ class _ProjectPanel extends StatelessWidget {
           const SizedBox(height: 24),
           Container(
             padding: const EdgeInsets.only(top: 20),
-            decoration: BoxDecoration(
-                border: Border(top: BorderSide(color: c.line))),
+            decoration:
+                BoxDecoration(border: Border(top: BorderSide(color: c.line))),
             child: Wrap(
               alignment: WrapAlignment.spaceBetween,
               crossAxisAlignment: WrapCrossAlignment.center,

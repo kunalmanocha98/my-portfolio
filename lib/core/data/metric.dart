@@ -4,8 +4,8 @@ import 'package:portfolio/core/data/json_reader.dart';
 class Metric {
   const Metric({required this.value, required this.label});
 
-  factory Metric.fromJson(Json json) =>
-      Metric(value: readString(json, 'value'), label: readString(json, 'label'));
+  factory Metric.fromJson(Json json) => Metric(
+      value: readString(json, 'value'), label: readString(json, 'label'));
 
   final String value;
   final String label;

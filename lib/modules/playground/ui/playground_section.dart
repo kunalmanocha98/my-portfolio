@@ -494,7 +494,7 @@ class _ThemeControls extends StatelessWidget {
   }
 }
 
-class _Swatch extends StatelessWidget {
+class _Swatch extends StatefulWidget {
   const _Swatch(
       {required this.seed, required this.selected, required this.onTap});
 
@@ -503,33 +503,41 @@ class _Swatch extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  State<_Swatch> createState() => _SwatchState();
+}
+
+class _SwatchState extends State<_Swatch> {
+  bool _focused = false;
+
+  @override
   Widget build(BuildContext context) {
     final c = PortfolioColors.of(context);
+    // A ring with a gap when selected or focused, a hairline otherwise.
+    final ring = widget.selected || _focused;
     return Tooltip(
-      message: seed.label,
+      message: widget.seed.label,
       child: Semantics(
-        button: true,
-        selected: selected,
-        label: '${seed.label} seed',
-        child: GestureDetector(
-          onTap: onTap,
-          child: MouseRegion(
-            cursor: SystemMouseCursors.click,
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: seed.accent,
-                shape: BoxShape.circle,
-                // A ring with a gap when selected, a hairline otherwise.
-                boxShadow: selected
-                    ? [
-                        BoxShadow(color: c.text, spreadRadius: 5),
-                        BoxShadow(color: c.surface, spreadRadius: 3),
-                      ]
-                    : [BoxShadow(color: c.line, spreadRadius: 1)],
-              ),
+        selected: widget.selected,
+        label: '${widget.seed.label} seed',
+        child: InkWell(
+          onTap: widget.onTap,
+          onFocusChange: (focused) => setState(() => _focused = focused),
+          customBorder: const CircleBorder(),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: widget.seed.accent,
+              shape: BoxShape.circle,
+              boxShadow: ring
+                  ? [
+                      BoxShadow(
+                          color: _focused ? c.accentText : c.text,
+                          spreadRadius: 5),
+                      BoxShadow(color: c.surface, spreadRadius: 3),
+                    ]
+                  : [BoxShadow(color: c.line, spreadRadius: 1)],
             ),
           ),
         ),

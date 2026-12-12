@@ -34,8 +34,8 @@ class _StripState extends State<_Strip> with SingleTickerProviderStateMixin {
   static const _gap = 40.0;
   static const _diamond = 8.0;
 
-  late final AnimationController _scroll = AnimationController(
-      vsync: this, duration: const Duration(seconds: 38));
+  late final AnimationController _scroll =
+      AnimationController(vsync: this, duration: const Duration(seconds: 38));
 
   @override
   void didChangeDependencies() {
@@ -80,7 +80,8 @@ class _StripState extends State<_Strip> with SingleTickerProviderStateMixin {
             const SizedBox(width: _gap),
             Transform.rotate(
               angle: 0.785398,
-              child: Container(width: _diamond, height: _diamond, color: c.accent),
+              child:
+                  Container(width: _diamond, height: _diamond, color: c.accent),
             ),
             const SizedBox(width: _gap),
           ],

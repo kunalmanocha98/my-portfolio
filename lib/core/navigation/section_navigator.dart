@@ -1,6 +1,14 @@
 import 'package:flutter/widgets.dart';
 
-enum SiteSection { top, build, work, playground, experience, education, contact }
+enum SiteSection {
+  top,
+  build,
+  work,
+  playground,
+  experience,
+  education,
+  contact
+}
 
 /// Owns one key per page section so any widget can scroll the page to it.
 class SectionNavigator {

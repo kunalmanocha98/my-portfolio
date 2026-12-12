@@ -64,23 +64,26 @@ class _SiteHeaderState extends State<SiteHeader> {
       ),
       title: InspectFrame(
         label: 'SliverAppBar(pinned: true)',
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: Breakpoints.maxContent),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: context.gutter),
-              child: Row(
-                children: [
-                  // The logo gives way first when the bar is tight, e.g. at
-                  // large text sizes on a phone.
-                  Flexible(
-                    child: Semantics(
-                      link: true,
-                      label: '${AppStrings.appName}, back to top',
-                      child: GestureDetector(
-                        onTap: () => go(SiteSection.top),
-                        child: MouseRegion(
-                          cursor: SystemMouseCursors.click,
+        child: // Ink paints on this layer, above the bar's blur.
+            Material(
+          type: MaterialType.transparency,
+          child: Center(
+            child: ConstrainedBox(
+              constraints:
+                  const BoxConstraints(maxWidth: Breakpoints.maxContent),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: context.gutter),
+                child: Row(
+                  children: [
+                    // The logo gives way first when the bar is tight, e.g. at
+                    // large text sizes on a phone.
+                    Flexible(
+                      child: Semantics(
+                        link: true,
+                        label: '${AppStrings.appName}, back to top',
+                        child: InkWell(
+                          onTap: () => go(SiteSection.top),
+                          borderRadius: BorderRadius.circular(6),
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
                             alignment: Alignment.centerLeft,
@@ -90,42 +93,44 @@ class _SiteHeaderState extends State<SiteHeader> {
                         ),
                       ),
                     ),
-                  ),
-                  const Spacer(),
-                  if (!compact) ...[
-                    for (final (label, section) in _navTargets)
-                      Padding(
-                        padding: const EdgeInsets.only(left: 26),
-                        child: _NavLink(label: label, onTap: () => go(section)),
-                      ),
-                    const SizedBox(width: 24),
-                  ],
-                  _InspectButton(showLabel: width >= Breakpoints.inspectLabel),
-                  const SizedBox(width: 8),
-                  Builder(builder: (context) {
-                    final dark =
-                        Theme.of(context).brightness == Brightness.dark;
-                    return CircleIconButton(
-                      icon: dark
-                          ? Icons.light_mode_outlined
-                          : Icons.dark_mode_outlined,
-                      tooltip: dark
-                          ? 'Switch to light theme'
-                          : 'Switch to dark theme',
-                      onPressed: () => context
-                          .read<ThemeBloc>()
-                          .add(const ThemeToggleEvent()),
-                    );
-                  }),
-                  if (compact) ...[
+                    const Spacer(),
+                    if (!compact) ...[
+                      for (final (label, section) in _navTargets)
+                        Padding(
+                          padding: const EdgeInsets.only(left: 26),
+                          child:
+                              _NavLink(label: label, onTap: () => go(section)),
+                        ),
+                      const SizedBox(width: 24),
+                    ],
+                    _InspectButton(
+                        showLabel: width >= Breakpoints.inspectLabel),
                     const SizedBox(width: 8),
-                    CircleIconButton(
-                      icon: menuOpen ? Icons.close : Icons.menu,
-                      tooltip: menuOpen ? 'Close menu' : 'Open menu',
-                      onPressed: () => setState(() => _menuOpen = !_menuOpen),
-                    ),
+                    Builder(builder: (context) {
+                      final dark =
+                          Theme.of(context).brightness == Brightness.dark;
+                      return CircleIconButton(
+                        icon: dark
+                            ? Icons.light_mode_outlined
+                            : Icons.dark_mode_outlined,
+                        tooltip: dark
+                            ? 'Switch to light theme'
+                            : 'Switch to dark theme',
+                        onPressed: () => context
+                            .read<ThemeBloc>()
+                            .add(const ThemeToggleEvent()),
+                      );
+                    }),
+                    if (compact) ...[
+                      const SizedBox(width: 8),
+                      CircleIconButton(
+                        icon: menuOpen ? Icons.close : Icons.menu,
+                        tooltip: menuOpen ? 'Close menu' : 'Open menu',
+                        onPressed: () => setState(() => _menuOpen = !_menuOpen),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
@@ -154,14 +159,19 @@ class _NavLink extends StatelessWidget {
       link: true,
       child: Hoverable(
         cursor: SystemMouseCursors.click,
-        builder: (context, hovered) => GestureDetector(
+        builder: (context, hovered) => InkWell(
           onTap: onTap,
-          child: AnimatedDefaultTextStyle(
-            duration: const Duration(milliseconds: 200),
-            style: AppType.body(15,
-                weight: FontWeight.w500,
-                color: hovered ? c.accentText : c.text),
-            child: Text(label),
+          borderRadius: BorderRadius.circular(6),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 44),
+            alignment: Alignment.center,
+            child: AnimatedDefaultTextStyle(
+              duration: const Duration(milliseconds: 200),
+              style: AppType.body(15,
+                  weight: FontWeight.w500,
+                  color: hovered ? c.accentText : c.text),
+              child: Text(label),
+            ),
           ),
         ),
       ),

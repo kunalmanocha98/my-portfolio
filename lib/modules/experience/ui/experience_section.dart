@@ -34,9 +34,8 @@ class ExperienceSection extends StatelessWidget {
                   eyebrow: '04 · ${data.firstYear} – now',
                   title: AppStrings.experienceTitle,
                   trailing: PillButton(
-                    label: allOpen
-                        ? AppStrings.collapseAll
-                        : AppStrings.expandAll,
+                    label:
+                        allOpen ? AppStrings.collapseAll : AppStrings.expandAll,
                     variant: PillVariant.ghost,
                     height: 44,
                     onPressed: () {
@@ -94,8 +93,7 @@ class _RoleRow extends StatelessWidget {
             expanded: open,
             child: Hoverable(
               cursor: SystemMouseCursors.click,
-              builder: (context, hovered) => GestureDetector(
-                behavior: HitTestBehavior.opaque,
+              builder: (context, hovered) => InkWell(
                 onTap: () =>
                     context.read<RoleExpansionCubit>().toggle(role.index),
                 child: Padding(
@@ -111,7 +109,8 @@ class _RoleRow extends StatelessWidget {
                                 style: AppType.mono(13,
                                     height: 1.9, color: c.muted)),
                           );
-                          final title = _RoleTitle(role: role, hovered: hovered);
+                          final title =
+                              _RoleTitle(role: role, hovered: hovered);
                           if (constraints.maxWidth >=
                               _dateWidth + _dateGap + 280) {
                             return Row(

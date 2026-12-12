@@ -117,8 +117,8 @@ class _CapabilityCard extends StatelessWidget {
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.only(top: 16),
-            decoration: BoxDecoration(
-                border: Border(top: BorderSide(color: c.line))),
+            decoration:
+                BoxDecoration(border: Border(top: BorderSide(color: c.line))),
             child: Wrap(
               alignment: WrapAlignment.spaceBetween,
               crossAxisAlignment: WrapCrossAlignment.center,

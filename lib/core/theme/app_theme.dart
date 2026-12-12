@@ -21,6 +21,12 @@ abstract final class AppTheme {
     return base.copyWith(
       colorScheme: scheme,
       scaffoldBackgroundColor: colors.bg,
+      // Flat like the design: no ripple or hover wash, but keyboard focus
+      // shows.
+      splashFactory: NoSplash.splashFactory,
+      highlightColor: Colors.transparent,
+      hoverColor: Colors.transparent,
+      focusColor: colors.accentText.withValues(alpha: 0.24),
       canvasColor: colors.bg,
       dividerColor: colors.line,
       textTheme: GoogleFonts.interTextTheme(base.textTheme)

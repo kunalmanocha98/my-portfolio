@@ -41,7 +41,8 @@ class _Failed extends StatelessWidget {
         spacing: 16,
         children: [
           Text(AppStrings.loadFailed, style: AppType.body(15, color: c.muted)),
-          TextLink(label: AppStrings.retry, icon: Icons.refresh, onTap: onRetry),
+          TextLink(
+              label: AppStrings.retry, icon: Icons.refresh, onTap: onRetry),
         ],
       ),
     );

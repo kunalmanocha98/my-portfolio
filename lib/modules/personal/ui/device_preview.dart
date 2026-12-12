@@ -136,41 +136,45 @@ class _Phone extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 300),
           color: ph.bg,
-          child: Stack(
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _AppBar(ph: ph, tab: state.tab, name: personal.name),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 6, 12, 10),
-                      // Chat scrolls its own messages.
-                      child: state.tab == DeviceTab.chat
-                          ? content
-                          : _FillOrScroll(child: content),
+          child: // Ink paints on this layer, above the screen colour.
+              Material(
+            type: MaterialType.transparency,
+            child: Stack(
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _AppBar(ph: ph, tab: state.tab, name: personal.name),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 6, 12, 10),
+                        // Chat scrolls its own messages.
+                        child: state.tab == DeviceTab.chat
+                            ? content
+                            : _FillOrScroll(child: content),
+                      ),
                     ),
-                  ),
-                  _NavBar(ph: ph, current: state.tab),
-                ],
-              ),
-              // Punch-hole camera or Dynamic Island.
-              Positioned(
-                top: ph.android ? 12 : 10,
-                left: 0,
-                right: 0,
-                child: Center(
-                  child: Container(
-                    width: ph.android ? 10 : 84,
-                    height: ph.android ? 10 : 24,
-                    decoration: BoxDecoration(
-                      color: Colors.black,
-                      borderRadius: BorderRadius.circular(14),
+                    _NavBar(ph: ph, current: state.tab),
+                  ],
+                ),
+                // Punch-hole camera or Dynamic Island.
+                Positioned(
+                  top: ph.android ? 12 : 10,
+                  left: 0,
+                  right: 0,
+                  child: Center(
+                    child: Container(
+                      width: ph.android ? 10 : 84,
+                      height: ph.android ? 10 : 24,
+                      decoration: BoxDecoration(
+                        color: Colors.black,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -213,11 +217,13 @@ class _AppBar extends StatelessWidget {
           Semantics(
             button: true,
             label: 'View profile',
-            child: GestureDetector(
+            child: InkWell(
               onTap: () =>
                   context.read<DevicePreviewCubit>().showTab(DeviceTab.profile),
-              child: MouseRegion(
-                cursor: SystemMouseCursors.click,
+              customBorder: const CircleBorder(),
+              // The gap lets the focus ring show around the photo.
+              child: Padding(
+                padding: const EdgeInsets.all(3),
                 child: CircleAvatar(
                     radius: ph.android ? 16 : 15, backgroundImage: _photo),
               ),
@@ -726,57 +732,53 @@ class _NavBar extends StatelessWidget {
                   child: Semantics(
                     button: true,
                     selected: tab == current,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(12),
                       onTap: () => cubit.showTab(tab),
-                      child: MouseRegion(
-                        cursor: SystemMouseCursors.click,
-                        child: ConstrainedBox(
-                          constraints:
-                              BoxConstraints(minHeight: ph.android ? 48 : 44),
-                          child: ph.android
-                              ? Column(
-                                  children: [
-                                    AnimatedContainer(
-                                      duration:
-                                          const Duration(milliseconds: 250),
-                                      width: 56,
-                                      height: 30,
-                                      decoration: BoxDecoration(
-                                        color: tab == current
-                                            ? c.accent
-                                            : Colors.transparent,
-                                        borderRadius: BorderRadius.circular(15),
-                                      ),
-                                      child: Icon(icon,
-                                          size: 20,
-                                          color: tab == current
-                                              ? c.onAccent
-                                              : ph.text),
+                      child: ConstrainedBox(
+                        constraints:
+                            BoxConstraints(minHeight: ph.android ? 48 : 44),
+                        child: ph.android
+                            ? Column(
+                                children: [
+                                  AnimatedContainer(
+                                    duration: const Duration(milliseconds: 250),
+                                    width: 56,
+                                    height: 30,
+                                    decoration: BoxDecoration(
+                                      color: tab == current
+                                          ? c.accent
+                                          : Colors.transparent,
+                                      borderRadius: BorderRadius.circular(15),
                                     ),
-                                    const SizedBox(height: 4),
-                                    Text(label,
-                                        style: ph.type(12,
-                                            weight: FontWeight.w500)),
-                                  ],
-                                )
-                              : Column(
-                                  children: [
-                                    Icon(icon,
-                                        size: 24,
+                                    child: Icon(icon,
+                                        size: 20,
                                         color: tab == current
-                                            ? c.accentText
-                                            : ph.muted),
-                                    const SizedBox(height: 2),
-                                    Text(label,
-                                        style: ph.type(10,
-                                            weight: FontWeight.w500,
-                                            color: tab == current
-                                                ? c.accentText
-                                                : ph.muted)),
-                                  ],
-                                ),
-                        ),
+                                            ? c.onAccent
+                                            : ph.text),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(label,
+                                      style:
+                                          ph.type(12, weight: FontWeight.w500)),
+                                ],
+                              )
+                            : Column(
+                                children: [
+                                  Icon(icon,
+                                      size: 24,
+                                      color: tab == current
+                                          ? c.accentText
+                                          : ph.muted),
+                                  const SizedBox(height: 2),
+                                  Text(label,
+                                      style: ph.type(10,
+                                          weight: FontWeight.w500,
+                                          color: tab == current
+                                              ? c.accentText
+                                              : ph.muted)),
+                                ],
+                              ),
                       ),
                     ),
                   ),
