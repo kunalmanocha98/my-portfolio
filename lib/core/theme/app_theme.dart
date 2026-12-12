@@ -40,6 +40,7 @@ abstract final class AppTheme {
         thumbColor: colors.accentText,
         inactiveTrackColor: colors.line,
         overlayColor: colors.accentText.withValues(alpha: 0.12),
+        tickMarkShape: SliderTickMarkShape.noTickMark,
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: colors.text,

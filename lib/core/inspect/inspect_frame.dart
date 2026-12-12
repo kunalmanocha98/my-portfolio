@@ -23,17 +23,27 @@ class InspectFrame extends StatelessWidget {
         const Positioned.fill(
           child: IgnorePointer(child: CustomPaint(painter: _DashedRect())),
         ),
+        // Top right; a label wider than the widget is cut with an ellipsis.
         Positioned(
           top: 6,
           right: 6,
-          child: IgnorePointer(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                  color: _inspectBlue, borderRadius: BorderRadius.circular(6)),
-              child: Text(label,
-                  style: AppType.mono(11,
-                      weight: FontWeight.w500, color: const Color(0xFF04101F))),
+          left: 6,
+          child: Align(
+            alignment: Alignment.topRight,
+            child: IgnorePointer(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                    color: _inspectBlue,
+                    borderRadius: BorderRadius.circular(6)),
+                child: Text(label,
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppType.mono(11,
+                        weight: FontWeight.w500,
+                        color: const Color(0xFF04101F))),
+              ),
             ),
           ),
         ),

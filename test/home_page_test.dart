@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:portfolio/app.dart';
+import 'package:portfolio/core/inspect/inspect_cubit.dart';
 import 'package:portfolio/core/services/link_service.dart';
 import 'package:portfolio/modules/personal/bloc/device_preview_cubit.dart';
 
@@ -27,6 +28,10 @@ void main() {
       // Content arrives, the loader's minimum display passes, it fades out.
       await tester.pump(const Duration(seconds: 1));
       await tester.pump(const Duration(seconds: 1));
+
+      // With Inspect on, every tag must fit its widget too.
+      tester.element(find.text('Toolbox')).read<InspectCubit>().toggle();
+      await tester.pump();
 
       expect(find.text('Get in touch'), findsWidgets);
       expect(find.text('Toolbox'), findsOneWidget);
