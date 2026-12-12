@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:portfolio/core/navigation/section_navigator.dart';
-import 'package:portfolio/core/navigation/wheel_scroll_controller.dart';
 import 'package:portfolio/modules/home/bloc/home_bloc.dart';
 import 'package:portfolio/modules/home/state/home_state.dart';
 import 'package:portfolio/modules/personal/ui/hero_section.dart';
@@ -16,21 +15,8 @@ import 'package:portfolio/modules/playground/ui/playground_section.dart';
 import 'package:portfolio/modules/home/ui/site_header.dart';
 import 'package:portfolio/modules/home/ui/widget_tree_loader.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
-
-  @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  final _scroll = WheelScrollController();
-
-  @override
-  void dispose() {
-    _scroll.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +31,6 @@ class _HomePageState extends State<HomePage> {
       body: Stack(
         children: [
           CustomScrollView(
-            controller: _scroll,
             slivers: [
               const SiteHeader(),
               // A Column rather than a lazy list, so every section is built
