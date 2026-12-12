@@ -1,7 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
+import 'package:portfolio/core/theme/portfolio_colors.dart';
 
-abstract class ThemeEvent extends Equatable {
+sealed class ThemeEvent extends Equatable {
   const ThemeEvent();
 
   @override
@@ -9,12 +10,23 @@ abstract class ThemeEvent extends Equatable {
 }
 
 class ThemeChangedEvent extends ThemeEvent {
-  final ThemeMode themeMode;
-
   const ThemeChangedEvent(this.themeMode);
+
+  final ThemeMode themeMode;
 
   @override
   List<Object> get props => [themeMode];
 }
 
-class ThemeToggleEvent extends ThemeEvent {}
+class ThemeToggleEvent extends ThemeEvent {
+  const ThemeToggleEvent();
+}
+
+class SeedChangedEvent extends ThemeEvent {
+  const SeedChangedEvent(this.seed);
+
+  final Seed seed;
+
+  @override
+  List<Object> get props => [seed];
+}

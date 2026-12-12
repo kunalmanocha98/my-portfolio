@@ -28,7 +28,7 @@ import 'modules/home/home_page.dart';
 import 'firebase_options.dart';
 import 'package:portfolio/modules/theme/bloc/theme_bloc.dart';
 import 'package:portfolio/modules/theme/state/theme_state.dart';
-import 'package:portfolio/utils/app_theme.dart';
+import 'package:portfolio/core/theme/app_theme.dart';
 
 FirebaseFirestore fireStoreInstance = FirebaseFirestore.instance;
 
@@ -112,8 +112,8 @@ class MyAppState extends State<MyApp> {
               Routes.initialRoute: (context) => const HomePage(),
               // Routes.homeRoute: (context) => const HomePage(),
             },
-            theme: AppTheme.lightTheme,
-            darkTheme: AppTheme.darkTheme,
+            theme: AppTheme.build(Brightness.light, state.seed),
+            darkTheme: AppTheme.build(Brightness.dark, state.seed),
             themeMode: state.themeMode,
           );
         },
