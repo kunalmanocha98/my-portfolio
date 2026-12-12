@@ -5,26 +5,26 @@
     "eyebrow": "Flutter engineer · Android · iOS · Web",
     "headline": "I do code and make beautiful",
     "headlineAccent": "apps.",
-    "description": "Front-end engineer with 6.5+ years of experience, mostly in Flutter for Android and iOS. I've also built websites, Java backend APIs and a BFF layer in Next.js, so I know the stack behind an app as well as the app itself.",
+    "description": "Flutter engineer with 7+ years of experience building apps for Android and iOS. At Rally OurBus I moved the rider app from native code to Flutter with a new design, and rebuilt the driver and crew app on my own. I've also built websites, Java backend APIs and a BFF layer in Next.js.",
     "stats": [
-      { "value": "6.5+", "label": "years of experience" },
-      { "value": "7", "label": "roles since 2017" },
+      { "value": "7+", "label": "years of experience" },
+      { "value": "8", "label": "roles since 2017" },
       { "value": "1M+", "label": "Play Store downloads of the Eureka Forbes customer app" },
       { "value": "MBA", "label": "in finance, NMIMS Pune" }
     ],
     "deviceStats": [
-      { "value": "6.5+", "label": "years" },
-      { "value": "7", "label": "roles" },
+      { "value": "7+", "label": "years" },
+      { "value": "8", "label": "roles" },
       { "value": "3", "label": "platforms" }
     ],
-    "currentRole": { "company": "GlobalLogic", "title": "Associate Consultant", "since": "2024" },
+    "currentRole": { "company": "Rally OurBus", "title": "Associate Manager", "since": "2025" },
     "platforms": "Android, iOS, web",
     "chat": {
       "intro": "Hi, I'm Kunal. Tap a question below and I'll answer.",
       "replies": [
         { "id": "build", "label": "What do you build?", "answer": "Flutter apps for Android and iOS. I've also built websites, Java backend APIs and a BFF layer in Next.js." },
-        { "id": "now", "label": "Where do you work?", "answer": "I'm an Associate Consultant at GlobalLogic in Noida, since February 2024." },
-        { "id": "proj", "label": "What have you built?", "answer": "Eureka Forbes' customer and service engineer apps, and the KYC, surrender and loan modules of Canara HSBC Life's customer portal." },
+        { "id": "now", "label": "Where do you work?", "answer": "I'm an Associate Manager at Rally OurBus in Delhi, since April 2025." },
+        { "id": "proj", "label": "What have you built?", "answer": "Rally OurBus' rider app, which I moved from native code to Flutter, and their driver and crew app. Before that, Eureka Forbes' customer and service engineer apps." },
         { "id": "rt", "label": "Done real-time work?", "answer": "Yes. At Resurge Technologies I led peer-to-peer chat, WebRTC video calling and an email client in a Flutter app." },
         { "id": "reach", "label": "How do I reach you?", "answer": "Email kunalmanocha98@gmail.com, or use the form at the bottom of this page." }
       ]
@@ -43,7 +43,7 @@
           { "value": "4.3★", "label": "from 241K reviews" }
         ],
         "where": "Eureka Forbes customer and service engineer apps, GlobalLogic",
-        "roleIndex": 0,
+        "roleIndex": 1,
         "featured": true
       },
       {
@@ -52,7 +52,7 @@
         "title": "Real-time communication",
         "description": "Peer-to-peer chat, WebRTC video calling and an email client, all inside one Flutter app.",
         "where": "Resurge Technologies",
-        "roleIndex": 2
+        "roleIndex": 3
       },
       {
         "icon": "shield",
@@ -60,7 +60,7 @@
         "title": "Insurance and finance flows",
         "description": "KYC, surrender and loan modules for a life insurer's customer portal. I also hold an MBA in finance.",
         "where": "Canara HSBC Life, Sidan Global",
-        "roleIndex": 1
+        "roleIndex": 2
       },
       {
         "icon": "cart",
@@ -68,7 +68,7 @@
         "title": "Commerce and CRM",
         "description": "E-commerce, CRM and B2B2C modules for mobile apps, designed and built end to end.",
         "where": "Netree E-Services",
-        "roleIndex": 3
+        "roleIndex": 4
       },
       {
         "icon": "code",
@@ -76,7 +76,7 @@
         "title": "APIs and web",
         "description": "REST APIs behind app features, Java backend APIs, a BFF layer in Next.js, and websites.",
         "where": "Eureka Forbes APIs, GlobalLogic",
-        "roleIndex": 0
+        "roleIndex": 1
       }
     ],
     "list": [
@@ -101,12 +101,43 @@
     "projects": [
       {
         "index": 0,
+        "mono": "RO",
+        "name": "Rally OurBus",
+        "short": "Rider + driver and crew apps",
+        "subtitle": "2 apps · Android, iOS",
+        "category": "Intercity bus travel · US",
+        "roleLine": "Associate Manager · Rally OurBus · Apr 2025 – now",
+        "summary": "Two apps for Rally OurBus, which runs intercity bus trips across the US. I moved the rider app, where people book and track their trips, from native code to Flutter with a new design. On my own, I also revamped the old driver and crew app, which drivers use for the route schedule, the passenger manifest and live tracking on every trip.",
+        "metrics": [
+          { "value": "100K+", "label": "Play Store downloads" },
+          { "value": "4.6★", "label": "from 6K App Store ratings" }
+        ],
+        "diagram": {
+          "title": "What I rebuilt",
+          "kind": "fan",
+          "nodes": [
+            { "title": "Rally OurBus", "subtitle": "intercity bus trips" },
+            { "title": "Rider app", "subtitle": "native to Flutter", "highlighted": true },
+            { "title": "Driver and crew app", "subtitle": "revamped on my own", "highlighted": true }
+          ]
+        },
+        "tags": ["Flutter", "Android", "iOS"],
+        "links": [
+          { "type": "android", "label": "Rider app on Google Play", "link": "https://play.google.com/store/apps/details?id=com.ourbus.commuter" },
+          { "type": "ios", "label": "Rider app on the App Store", "link": "https://apps.apple.com/us/app/ourbus/id1089117895" },
+          { "type": "android", "label": "Driver app on Google Play", "link": "https://play.google.com/store/apps/details?id=net.rallybus.driverapp" },
+          { "type": "ios", "label": "Driver app on the App Store", "link": "https://apps.apple.com/us/app/id1378739635" }
+        ],
+        "sourceNote": "Downloads: the rider app's Google Play listing. Rating: its App Store listing. December 2026."
+      },
+      {
+        "index": 1,
         "mono": "EF",
         "name": "Eureka Forbes",
         "short": "Customer + service engineer apps",
         "subtitle": "2 apps · Android, iOS, web",
         "category": "Water purifier after-sales service",
-        "roleLine": "Associate Consultant · GlobalLogic · Feb 2024 – now",
+        "roleLine": "Associate Consultant · GlobalLogic · Feb 2024 – Apr 2025",
         "summary": "Two Flutter apps. In the customer app, Aquaguard owners book and track service visits, renew AMC plans, order filters and spares, and get digital invoices. The second app is for Eureka Forbes service engineers. I also wrote REST APIs that both apps use and worked on web development.",
         "metrics": [
           { "value": "1M+", "label": "downloads" },
@@ -129,7 +160,7 @@
         "sourceNote": "Downloads and rating: the customer app's Google Play listing, December 2026."
       },
       {
-        "index": 1,
+        "index": 2,
         "mono": "CH",
         "name": "Canara HSBC Life Insurance",
         "shortName": "Canara HSBC Life",
@@ -154,7 +185,7 @@
         ]
       },
       {
-        "index": 2,
+        "index": 3,
         "mono": "FO",
         "name": "Foop and FoopWorks",
         "short": "Channel-partner collaboration",
@@ -183,16 +214,26 @@
     "experiences": [
       {
         "index": 0,
+        "designation": "Associate Manager",
+        "name": "Rally OurBus",
+        "location": "Delhi",
+        "fromDate": "Apr 2025",
+        "toDate": "Present",
+        "summary": "I moved the OurBus rider app, used to book intercity bus trips across the US, from native code to Flutter with a new design. On my own, I also revamped the old driver and crew app that drivers use on every Rally and OurBus trip. Both apps are on Google Play and the App Store.",
+        "tags": ["Flutter", "Android", "iOS"]
+      },
+      {
+        "index": 1,
         "designation": "Associate Consultant",
         "name": "GlobalLogic",
         "location": "Noida",
         "fromDate": "Feb 2024",
-        "toDate": "Present",
-        "summary": "Flutter developer on the Eureka Forbes account. I built their customer app and their service engineer app for Android and iOS, did web development, and wrote REST APIs that the apps use. I take features from requirements to delivery together with the design, QA and backend teams.",
+        "toDate": "Apr 2025",
+        "summary": "Flutter developer on the Eureka Forbes account. I built their customer app and their service engineer app for Android and iOS, did web development, and wrote REST APIs that the apps use. I took features from requirements to delivery together with the design, QA and backend teams.",
         "tags": ["Flutter", "Android", "iOS", "REST APIs"]
       },
       {
-        "index": 1,
+        "index": 2,
         "designation": "Senior Software Engineer",
         "name": "Sidan Global IT Solutions",
         "location": "Chennai",
@@ -202,7 +243,7 @@
         "tags": ["Team lead", "Insurance", "Customer portal"]
       },
       {
-        "index": 2,
+        "index": 3,
         "designation": "Software Engineer",
         "name": "Resurge Technologies",
         "location": "Delhi",
@@ -212,7 +253,7 @@
         "tags": ["Flutter", "WebRTC", "P2P chat"]
       },
       {
-        "index": 3,
+        "index": 4,
         "designation": "Software Engineer",
         "name": "Netree E-Services",
         "location": "Delhi",
@@ -222,7 +263,7 @@
         "tags": ["Mobile", "E-commerce", "CRM"]
       },
       {
-        "index": 4,
+        "index": 5,
         "designation": "Co-Founder",
         "name": "SportsGen India",
         "location": "Delhi",
@@ -232,7 +273,7 @@
         "tags": ["Founder", "Sports events"]
       },
       {
-        "index": 5,
+        "index": 6,
         "designation": "Android Developer",
         "name": "Agnitio Education",
         "location": "Delhi",
@@ -242,7 +283,7 @@
         "tags": ["Android", "EdTech"]
       },
       {
-        "index": 6,
+        "index": 7,
         "designation": "Intern",
         "name": "Agnitio Education",
         "location": "Delhi",

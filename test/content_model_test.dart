@@ -14,7 +14,7 @@ void main() {
     expect(personal.initials, 'KM');
     expect(personal.stats, hasLength(4));
     expect(personal.chat.replies, hasLength(5));
-    expect(personal.currentRole.company, 'GlobalLogic');
+    expect(personal.currentRole.company, 'Rally OurBus');
 
     final tech = TechStackResponse.fromJson(doc('TechStack/techStack'));
     expect(tech.list, hasLength(15));
@@ -24,15 +24,16 @@ void main() {
 
     final projects =
         ProjectsResponse.fromJson(doc('Projects/companyProjects')).projects;
-    expect(projects.map((p) => p.mono), ['EF', 'CH', 'FO']);
-    expect(projects[1].shortName, 'Canara HSBC Life');
-    expect(projects[0].shortName, 'Eureka Forbes');
-    expect(projects[1].diagram.kind, DiagramKind.fan);
-    expect(projects[2].roleLine, contains('Netree E-Services'));
+    expect(projects.map((p) => p.mono), ['RO', 'EF', 'CH', 'FO']);
+    expect(projects[0].links, hasLength(4));
+    expect(projects[1].shortName, 'Eureka Forbes');
+    expect(projects[2].shortName, 'Canara HSBC Life');
+    expect(projects[2].diagram.kind, DiagramKind.fan);
+    expect(projects[3].roleLine, contains('Netree E-Services'));
 
     final roles =
         ExperienceResponse.fromJson(doc('Experience/relevantExperience'));
-    expect(roles.experiences, hasLength(7));
+    expect(roles.experiences, hasLength(8));
     expect(roles.firstYear, '2017');
 
     // "See role" links point at roles that exist.
