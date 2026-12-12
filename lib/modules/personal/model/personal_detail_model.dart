@@ -59,8 +59,8 @@ class PersonalDetailsResponse {
 class Cv {
   const Cv({required this.cvPath, required this.cvName});
 
-  factory Cv.fromJson(Json json) =>
-      Cv(cvPath: readString(json, 'cvPath'), cvName: readString(json, 'cvName'));
+  factory Cv.fromJson(Json json) => Cv(
+      cvPath: readString(json, 'cvPath'), cvName: readString(json, 'cvName'));
 
   final String cvPath;
   final String cvName;
@@ -95,7 +95,8 @@ class ChatScript {
 }
 
 class ChatReply {
-  const ChatReply({required this.id, required this.label, required this.answer});
+  const ChatReply(
+      {required this.id, required this.label, required this.answer});
 
   factory ChatReply.fromJson(Json json) => ChatReply(
         id: readString(json, 'id'),

@@ -18,6 +18,7 @@ import 'package:portfolio/modules/experience/bloc/role_expansion_cubit.dart';
 import 'package:portfolio/modules/experience/models/experience_model.dart';
 import 'package:portfolio/modules/home/bloc/home_bloc.dart';
 import 'package:portfolio/modules/home/home_page.dart';
+import 'package:portfolio/modules/personal/bloc/device_preview_cubit.dart';
 import 'package:portfolio/modules/personal/bloc/personal_bloc.dart';
 import 'package:portfolio/modules/personal/model/personal_detail_model.dart';
 import 'package:portfolio/modules/projects/bloc/project_bloc.dart';
@@ -98,6 +99,7 @@ class PortfolioApp extends StatelessWidget {
           BlocProvider(create: (_) => ContactBloc(content.contact)..load()),
           BlocProvider(create: (_) => ProjectSelectionCubit()),
           BlocProvider(create: (_) => RoleExpansionCubit()),
+          BlocProvider(create: (_) => DevicePreviewCubit()),
           BlocProvider(
             create: (context) => HomeBloc(
               {

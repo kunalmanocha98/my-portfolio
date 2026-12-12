@@ -12,20 +12,18 @@ import 'package:portfolio/core/widgets/content_builder.dart';
 import 'package:portfolio/core/widgets/page_section.dart';
 import 'package:portfolio/modules/personal/bloc/personal_bloc.dart';
 import 'package:portfolio/modules/personal/model/personal_detail_model.dart';
+import 'package:portfolio/modules/personal/ui/device_preview.dart';
 
 class HeroSection extends StatelessWidget {
-  const HeroSection({super.key, this.device});
-
-  /// The interactive device shown beside the intro on wide screens and under
-  /// it on narrow ones.
-  final Widget? device;
+  const HeroSection({super.key});
 
   static const double _deviceWidth = 320;
 
   @override
   Widget build(BuildContext context) {
     return PageSection(
-      inspectLabel: 'LayoutBuilder → Flex(direction: wide ? horizontal : vertical)',
+      inspectLabel:
+          'LayoutBuilder → Flex(direction: wide ? horizontal : vertical)',
       top: context.fluid(40, 6, 88),
       bottom: context.fluid(48, 6, 72),
       child: ContentBuilder<PersonalBloc, PersonalDetailsResponse>(
@@ -34,18 +32,19 @@ class HeroSection extends StatelessWidget {
           children: [
             LayoutBuilder(builder: (context, constraints) {
               final gap = context.fluid(32, 5, 72);
-              final wide = device != null &&
-                  constraints.maxWidth >= 360 + gap + _deviceWidth;
+              // Device beside the intro when both fit, under it otherwise.
+              final wide = constraints.maxWidth >= 360 + gap + _deviceWidth;
               final intro = _Intro(personal: personal);
               return Flex(
                 direction: wide ? Axis.horizontal : Axis.vertical,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   if (wide) Expanded(child: intro) else intro,
-                  if (device != null) ...[
-                    SizedBox(width: gap, height: gap),
-                    SizedBox(width: _deviceWidth, child: device),
-                  ],
+                  SizedBox(width: gap, height: gap),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: _deviceWidth),
+                    child: DevicePreview(personal: personal),
+                  ),
                 ],
               );
             }),

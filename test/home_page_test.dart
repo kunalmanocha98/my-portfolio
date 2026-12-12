@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:portfolio/app.dart';
 import 'package:portfolio/core/services/link_service.dart';
+import 'package:portfolio/modules/personal/bloc/device_preview_cubit.dart';
 
 import 'fakes.dart';
 
@@ -32,4 +34,46 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('every device tab lays out on both platforms', (tester) async {
+    tester.view.physicalSize = const Size(1440, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(PortfolioApp(
+      content: seededRepositories(),
+      links: const LinkService(),
+      fonts: () async {},
+    ));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+
+    final device = tester.element(find.text('Android').first);
+    final cubit = device.read<DevicePreviewCubit>();
+    for (final platform in DevicePlatform.values) {
+      cubit.showPlatform(platform);
+      for (final tab in DeviceTab.values) {
+        cubit.showTab(tab);
+        await tester.pump();
+        expect(tester.takeException(), isNull, reason: '$platform $tab');
+      }
+    }
+
+    // The avatar opens the profile.
+    cubit.showTab(DeviceTab.home);
+    await tester.pump();
+    await tester.tap(find.bySemanticsLabel('View profile'));
+    expect(cubit.state.tab, DeviceTab.profile);
+
+    // Asking every question, then starting over.
+    cubit.showTab(DeviceTab.chat);
+    await tester.pump();
+    final replies = (doc('Profile/Personal')['chat']['replies'] as List)
+        .map((r) => r['label'] as String);
+    for (final label in replies) {
+      await tester.tap(find.text(label));
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.takeException(), isNull);
+    }
+    expect(find.text('Start over'), findsOneWidget);
+  });
 }

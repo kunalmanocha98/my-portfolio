@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:portfolio/core/state/content_cubit.dart';
 import 'package:portfolio/core/state/content_state.dart';
 import 'package:portfolio/modules/experience/bloc/role_expansion_cubit.dart';
+import 'package:portfolio/modules/personal/bloc/device_preview_cubit.dart';
+import 'package:portfolio/modules/personal/model/personal_detail_model.dart';
 import 'package:portfolio/modules/home/bloc/home_bloc.dart';
 import 'package:portfolio/modules/home/state/home_state.dart';
 
@@ -74,5 +76,27 @@ void main() {
     expect(c.state, {0, 1, 2});
     c.collapseAll();
     expect(c.state, isEmpty);
+  });
+
+  test('DevicePreviewCubit answers after a delay and ignores taps meanwhile',
+      () async {
+    const q1 = ChatReply(id: 'a', label: 'Q1?', answer: 'A1');
+    const q2 = ChatReply(id: 'b', label: 'Q2?', answer: 'A2');
+    final c = DevicePreviewCubit(replyDelay: const Duration(milliseconds: 5));
+    c.ask(q1);
+    c.ask(q2); // ignored: still typing
+    expect(c.state.typing, isTrue);
+    expect(c.state.messages, [(fromKunal: false, text: 'Q1?')]);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(c.state.typing, isFalse);
+    expect(c.state.messages.last, (fromKunal: true, text: 'A1'));
+    expect(c.state.asked, {'a'});
+
+    c.ask(q2);
+    c.startOver(); // cancels the pending answer
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(c.state.messages, isEmpty);
+    expect(c.state.asked, isEmpty);
+    await c.close();
   });
 }
