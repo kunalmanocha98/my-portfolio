@@ -63,7 +63,7 @@ class PillButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(label),
+              Flexible(child: Text(label, textAlign: TextAlign.center)),
               if (icon != null) ...[
                 const SizedBox(width: 10),
                 Icon(icon, size: 16),

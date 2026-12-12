@@ -71,15 +71,23 @@ class _SiteHeaderState extends State<SiteHeader> {
               padding: EdgeInsets.symmetric(horizontal: context.gutter),
               child: Row(
                 children: [
-                  Semantics(
-                    link: true,
-                    label: '${AppStrings.appName}, back to top',
-                    child: GestureDetector(
-                      onTap: () => go(SiteSection.top),
-                      child: MouseRegion(
-                        cursor: SystemMouseCursors.click,
-                        child: Text(AppStrings.appName,
-                            style: AppType.logo(32, color: c.text)),
+                  // The logo gives way first when the bar is tight, e.g. at
+                  // large text sizes on a phone.
+                  Flexible(
+                    child: Semantics(
+                      link: true,
+                      label: '${AppStrings.appName}, back to top',
+                      child: GestureDetector(
+                        onTap: () => go(SiteSection.top),
+                        child: MouseRegion(
+                          cursor: SystemMouseCursors.click,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(AppStrings.appName,
+                                style: AppType.logo(32, color: c.text)),
+                          ),
+                        ),
                       ),
                     ),
                   ),
