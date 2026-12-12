@@ -42,3 +42,9 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firestore seed backups and Firebase CLI state
+tool/seed/backup-*.json
+.firebase/
+firebase-debug.log
+flutter_*.log

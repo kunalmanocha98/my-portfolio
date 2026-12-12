@@ -1,65 +1,55 @@
+import 'package:portfolio/core/data/json_reader.dart';
+
 class ExperienceResponse {
-  List<ExperienceItem>? experiences;
-  String? color;
+  const ExperienceResponse({required this.experiences});
 
-  ExperienceResponse({this.experiences,this.color});
+  factory ExperienceResponse.fromJson(Json json) => ExperienceResponse(
+        experiences: readList(json, 'experiences', ExperienceItem.fromJson)
+          ..sort((a, b) => a.index.compareTo(b.index)),
+      );
 
-  ExperienceResponse.fromJson(Map<String, dynamic> json) {
-    color = json['color'];
-    if (json['experiences'] != null) {
-      experiences = [];
-      json['experiences'].forEach((v) {
-        experiences!.add(ExperienceItem.fromJson(v));
-      });
-    }
-  }
+  /// Newest first.
+  final List<ExperienceItem> experiences;
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['color'] = color;
-    if (experiences != null) {
-      data['experiences'] = experiences!.map((v) => v.toJson()).toList();
-    }
-    return data;
+  /// Year of the earliest role, for the "2017 – now" eyebrow.
+  String get firstYear {
+    if (experiences.isEmpty) return '';
+    final from = experiences.last.fromDate;
+    return from.length >= 4 ? from.substring(from.length - 4) : from;
   }
 }
 
 class ExperienceItem {
-  String? name;
-  String? designation;
-  String? summary;
-  String? location;
-  String? fromDate;
-  String? toDate;
-  int? index;
+  const ExperienceItem({
+    required this.index,
+    required this.designation,
+    required this.name,
+    required this.location,
+    required this.fromDate,
+    required this.toDate,
+    required this.summary,
+    required this.tags,
+  });
 
-  ExperienceItem(
-      {this.name,
-        this.designation,
-        this.summary,
-        this.location,
-        this.fromDate,
-        this.toDate,this.index});
+  factory ExperienceItem.fromJson(Json json) => ExperienceItem(
+        index: readInt(json, 'index'),
+        designation: readString(json, 'designation'),
+        name: readString(json, 'name'),
+        location: readString(json, 'location'),
+        fromDate: readString(json, 'fromDate'),
+        toDate: readString(json, 'toDate'),
+        summary: readString(json, 'summary'),
+        tags: readStrings(json, 'tags'),
+      );
 
-  ExperienceItem.fromJson(Map<String, dynamic> json) {
-    name = json['name'];
-    designation = json['designation'];
-    summary = json['summary'];
-    location = json['location'];
-    fromDate = json['fromDate'];
-    toDate = json['toDate'];
-    index = json['index'];
-  }
+  final int index;
+  final String designation;
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['name'] = name;
-    data['designation'] = designation;
-    data['summary'] = summary;
-    data['location'] = location;
-    data['fromDate'] = fromDate;
-    data['toDate'] = toDate;
-    data['index'] = index;
-    return data;
-  }
+  /// Company name.
+  final String name;
+  final String location;
+  final String fromDate;
+  final String toDate;
+  final String summary;
+  final List<String> tags;
 }

@@ -1,22 +1,6 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:portfolio/main.dart';
-import '../../../utils/firebase_keys.dart';
-import '../model/personal_detail_model.dart';
-import '../state/personal_state.dart';
+import 'package:portfolio/core/state/content_cubit.dart';
+import 'package:portfolio/modules/personal/model/personal_detail_model.dart';
 
-class PersonalBloc extends Cubit<PersonalState> {
-  PersonalBloc(super.initialState){
-    fetchData();
-  }
-
-  fetchData() async{
-    var data = (await fireStoreInstance
-        .collection(CollectionNames.profileCollection)
-        .doc(DocumentNames.personal)
-        .get())
-        .data();
-    emit(LoadedPersonalState(PersonalDetailsResponse.fromJson(data!)));
-  }
-
-
+class PersonalBloc extends ContentCubit<PersonalDetailsResponse> {
+  PersonalBloc(super.repository);
 }

@@ -1,0 +1,287 @@
+{
+  "Profile/Personal": {
+    "name": "Kunal Manocha",
+    "title": "Flutter engineer",
+    "eyebrow": "Flutter engineer · Android · iOS · Web",
+    "headline": "I do code and make beautiful",
+    "headlineAccent": "apps.",
+    "description": "Front-end engineer with 6.5+ years of experience, mostly in Flutter for Android and iOS. I've also built websites, Java backend APIs and a BFF layer in Next.js, so I know the stack behind an app as well as the app itself.",
+    "stats": [
+      { "value": "6.5+", "label": "years of experience" },
+      { "value": "7", "label": "roles since 2017" },
+      { "value": "1M+", "label": "Play Store downloads of the Eureka Forbes customer app" },
+      { "value": "MBA", "label": "in finance, NMIMS Pune" }
+    ],
+    "deviceStats": [
+      { "value": "6.5+", "label": "years" },
+      { "value": "7", "label": "roles" },
+      { "value": "3", "label": "platforms" }
+    ],
+    "currentRole": { "company": "GlobalLogic", "title": "Associate Consultant", "since": "2024" },
+    "platforms": "Android, iOS, web",
+    "chat": {
+      "intro": "Hi, I'm Kunal. Tap a question below and I'll answer.",
+      "replies": [
+        { "id": "build", "label": "What do you build?", "answer": "Flutter apps for Android and iOS. I've also built websites, Java backend APIs and a BFF layer in Next.js." },
+        { "id": "now", "label": "Where do you work?", "answer": "I'm an Associate Consultant at GlobalLogic in Noida, since February 2024." },
+        { "id": "proj", "label": "What have you built?", "answer": "Eureka Forbes' customer and service engineer apps, and the KYC, surrender and loan modules of Canara HSBC Life's customer portal." },
+        { "id": "rt", "label": "Done real-time work?", "answer": "Yes. At Resurge Technologies I led peer-to-peer chat, WebRTC video calling and an email client in a Flutter app." },
+        { "id": "reach", "label": "How do I reach you?", "answer": "Email kunalmanocha98@gmail.com, or use the form at the bottom of this page." }
+      ]
+    }
+  },
+  "TechStack/techStack": {
+    "marquee": ["Flutter", "Dart", "Android", "iOS", "WebRTC", "REST APIs", "Next.js", "Java", "TypeScript", "React"],
+    "capabilities": [
+      {
+        "icon": "phone",
+        "tags": "Flutter · Android · iOS",
+        "title": "Cross-platform apps",
+        "description": "Flutter apps for Android and iOS from one codebase, taken from requirements to delivery with design, QA and backend teams.",
+        "metrics": [
+          { "value": "1M+", "label": "Google Play downloads" },
+          { "value": "4.3★", "label": "from 241K reviews" }
+        ],
+        "where": "Eureka Forbes customer and service engineer apps, GlobalLogic",
+        "roleIndex": 0,
+        "featured": true
+      },
+      {
+        "icon": "video",
+        "tags": "WebRTC · chat",
+        "title": "Real-time communication",
+        "description": "Peer-to-peer chat, WebRTC video calling and an email client, all inside one Flutter app.",
+        "where": "Resurge Technologies",
+        "roleIndex": 2
+      },
+      {
+        "icon": "shield",
+        "tags": "Insurance",
+        "title": "Insurance and finance flows",
+        "description": "KYC, surrender and loan modules for a life insurer's customer portal. I also hold an MBA in finance.",
+        "where": "Canara HSBC Life, Sidan Global",
+        "roleIndex": 1
+      },
+      {
+        "icon": "cart",
+        "tags": "Commerce · CRM",
+        "title": "Commerce and CRM",
+        "description": "E-commerce, CRM and B2B2C modules for mobile apps, designed and built end to end.",
+        "where": "Netree E-Services",
+        "roleIndex": 3
+      },
+      {
+        "icon": "code",
+        "tags": "Java · Next.js",
+        "title": "APIs and web",
+        "description": "REST APIs behind app features, Java backend APIs, a BFF layer in Next.js, and websites.",
+        "where": "Eureka Forbes APIs, GlobalLogic",
+        "roleIndex": 0
+      }
+    ],
+    "list": [
+      { "name": "Flutter", "category": "Mobile", "note": "Main framework", "primary": true },
+      { "name": "Dart", "category": "Mobile" },
+      { "name": "Android", "category": "Mobile" },
+      { "name": "iOS", "category": "Mobile" },
+      { "name": "JavaScript", "category": "Web" },
+      { "name": "TypeScript", "category": "Web" },
+      { "name": "React", "category": "Web" },
+      { "name": "Next.js", "category": "Web" },
+      { "name": "HTML", "category": "Web" },
+      { "name": "CSS", "category": "Web" },
+      { "name": "Java", "category": "Backend" },
+      { "name": "Node.js", "category": "Backend" },
+      { "name": "REST APIs", "category": "Backend" },
+      { "name": "Git", "category": "Tools" },
+      { "name": "VS Code", "category": "Tools" }
+    ]
+  },
+  "Projects/companyProjects": {
+    "projects": [
+      {
+        "index": 0,
+        "mono": "EF",
+        "name": "Eureka Forbes",
+        "short": "Customer + service engineer apps",
+        "subtitle": "2 apps · Android, iOS, web",
+        "category": "Water purifier after-sales service",
+        "roleLine": "Associate Consultant · GlobalLogic · Feb 2024 – now",
+        "summary": "Two Flutter apps. In the customer app, Aquaguard owners book and track service visits, renew AMC plans, order filters and spares, and get digital invoices. The second app is for Eureka Forbes service engineers. I also wrote REST APIs that both apps use and worked on web development.",
+        "metrics": [
+          { "value": "1M+", "label": "downloads" },
+          { "value": "4.3★", "label": "241K reviews" }
+        ],
+        "diagram": {
+          "title": "How it fits together",
+          "kind": "chain",
+          "nodes": [
+            { "title": "Customer app", "subtitle": "Android · iOS" },
+            { "title": "REST APIs", "subtitle": "written by me", "highlighted": true },
+            { "title": "Service engineer app", "subtitle": "Android · iOS" }
+          ]
+        },
+        "tags": ["Flutter", "Android", "iOS", "REST APIs"],
+        "links": [
+          { "type": "android", "label": "Google Play", "link": "https://play.google.com/store/apps/details?id=com.efl.eurekaforbes" },
+          { "type": "ios", "label": "App Store", "link": "https://apps.apple.com/in/app/eureka-forbes/id1463742085" }
+        ],
+        "sourceNote": "Downloads and rating: the customer app's Google Play listing, December 2026."
+      },
+      {
+        "index": 1,
+        "mono": "CH",
+        "name": "Canara HSBC Life Insurance",
+        "shortName": "Canara HSBC Life",
+        "short": "KYC, surrender and loan modules",
+        "subtitle": "Customer portal · Android, iOS, web",
+        "category": "Life insurance · customer servicing",
+        "roleLine": "Senior Software Engineer · Sidan Global IT Solutions · Aug 2023 – Feb 2024",
+        "summary": "The customer portal where policyholders view policies, track fund value, download documents and pay premiums on Android, iOS and the web. I led development of its KYC, surrender and loan modules and coordinated the cross-functional team to strict client timelines.",
+        "diagram": {
+          "title": "Modules I led",
+          "kind": "fan",
+          "nodes": [
+            { "title": "Customer portal", "subtitle": "Android · iOS · web" },
+            { "title": "KYC", "highlighted": true },
+            { "title": "Surrender", "highlighted": true },
+            { "title": "Loan", "highlighted": true }
+          ]
+        },
+        "tags": ["Team lead", "Android", "iOS", "Web"],
+        "links": [
+          { "type": "ios", "label": "App Store", "link": "https://apps.apple.com/in/app/canara-hsbc-life/id1637840399" }
+        ]
+      },
+      {
+        "index": 2,
+        "mono": "FO",
+        "name": "Foop and FoopWorks",
+        "short": "Channel-partner collaboration",
+        "subtitle": "2 apps · Android, iOS",
+        "category": "B2B · channel-partner collaboration",
+        "roleLine": "Software Engineer · Netree E-Services · Aug 2019 – Mar 2022",
+        "summary": "Two apps on a multilingual collaboration platform that enterprises use to reach their channel partners with messaging, marketing, training and support.",
+        "diagram": {
+          "title": "How it fits together",
+          "kind": "chain",
+          "nodes": [
+            { "title": "Foop", "subtitle": "Android · iOS" },
+            { "title": "Partner workspace", "subtitle": "messaging · training · support", "highlighted": true },
+            { "title": "FoopWorks", "subtitle": "Android · iOS" }
+          ]
+        },
+        "tags": ["Android", "iOS", "Messaging"],
+        "links": [
+          { "type": "ios", "label": "Foop on the App Store", "link": "https://apps.apple.com/us/app/foop/id1591447444" },
+          { "type": "ios", "label": "FoopWorks on the App Store", "link": "https://apps.apple.com/app/id1592677970" }
+        ]
+      }
+    ]
+  },
+  "Experience/relevantExperience": {
+    "experiences": [
+      {
+        "index": 0,
+        "designation": "Associate Consultant",
+        "name": "GlobalLogic",
+        "location": "Noida",
+        "fromDate": "Feb 2024",
+        "toDate": "Present",
+        "summary": "Flutter developer on the Eureka Forbes account. I built their customer app and their service engineer app for Android and iOS, did web development, and wrote REST APIs that the apps use. I take features from requirements to delivery together with the design, QA and backend teams.",
+        "tags": ["Flutter", "Android", "iOS", "REST APIs"]
+      },
+      {
+        "index": 1,
+        "designation": "Senior Software Engineer",
+        "name": "Sidan Global IT Solutions",
+        "location": "Chennai",
+        "fromDate": "Aug 2023",
+        "toDate": "Feb 2024",
+        "summary": "Led development of Canara HSBC Life Insurance's customer portal and oversaw its KYC, surrender and loan modules. I coordinated the cross-functional teams and delivered to strict client timelines.",
+        "tags": ["Team lead", "Insurance", "Customer portal"]
+      },
+      {
+        "index": 2,
+        "designation": "Software Engineer",
+        "name": "Resurge Technologies",
+        "location": "Delhi",
+        "fromDate": "Apr 2022",
+        "toDate": "Aug 2023",
+        "summary": "Led three modules in the company's Flutter app, from design through implementation: peer-to-peer chat, WebRTC video calling and an email client.",
+        "tags": ["Flutter", "WebRTC", "P2P chat"]
+      },
+      {
+        "index": 3,
+        "designation": "Software Engineer",
+        "name": "Netree E-Services",
+        "location": "Delhi",
+        "fromDate": "Aug 2019",
+        "toDate": "Mar 2022",
+        "summary": "Designed and built mobile app features for e-commerce, CRM and B2B2C modules.",
+        "tags": ["Mobile", "E-commerce", "CRM"]
+      },
+      {
+        "index": 4,
+        "designation": "Co-Founder",
+        "name": "SportsGen India",
+        "location": "Delhi",
+        "fromDate": "Mar 2019",
+        "toDate": "Aug 2019",
+        "summary": "Co-founded a sports event management company. The venture didn't succeed; it taught me what running a business and a team involves.",
+        "tags": ["Founder", "Sports events"]
+      },
+      {
+        "index": 5,
+        "designation": "Android Developer",
+        "name": "Agnitio Education",
+        "location": "Delhi",
+        "fromDate": "Aug 2018",
+        "toDate": "Feb 2019",
+        "summary": "Built features for the company's educational Android apps.",
+        "tags": ["Android", "EdTech"]
+      },
+      {
+        "index": 6,
+        "designation": "Intern",
+        "name": "Agnitio Education",
+        "location": "Delhi",
+        "fromDate": "Aug 2017",
+        "toDate": "Nov 2017",
+        "summary": "Worked with the development team on educational Android apps; my first hands-on app development.",
+        "tags": ["Android"]
+      }
+    ]
+  },
+  "Education/educationalDetails": {
+    "educationDetails": [
+      {
+        "index": 0,
+        "name": "Master of Business Administration (MBA)",
+        "institution": "NMIMS",
+        "location": "Pune",
+        "fromDate": "Jul 2022",
+        "toDate": "Jun 2024",
+        "summary": "Specialization in finance."
+      },
+      {
+        "index": 1,
+        "name": "Bachelor of Technology (B.Tech)",
+        "institution": "Kurukshetra University",
+        "location": "Haryana",
+        "fromDate": "Aug 2014",
+        "toDate": "Jun 2018",
+        "summary": "Graduated with honors, CGPA 7.3."
+      }
+    ]
+  },
+  "Profile/Contact": {
+    "email": "kunalmanocha98@gmail.com",
+    "socialLinks": [
+      { "name": "LinkedIn", "socialLinkUrl": "https://www.linkedin.com/in/kunal-manocha-2a2157159/" },
+      { "name": "Instagram", "socialLinkUrl": "https://www.instagram.com/kunalmanochaaa/" },
+      { "name": "X", "socialLinkUrl": "https://twitter.com/sab_moh_maya_h" },
+      { "name": "Facebook", "socialLinkUrl": "https://www.facebook.com/kunal.manocha.35/" }
+    ]
+  }
+}

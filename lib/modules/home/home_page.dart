@@ -1,85 +1,53 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:portfolio/components/background_animation_widget.dart';
-import 'package:portfolio/components/loading_widget.dart';
-import 'package:portfolio/components/responsive_widget.dart';
-import 'package:portfolio/modules/education/ui/education_view.dart';
-import 'package:portfolio/modules/experience/ui/exp_widget_view.dart';
+import 'package:portfolio/core/navigation/section_navigator.dart';
 import 'package:portfolio/modules/home/bloc/home_bloc.dart';
 import 'package:portfolio/modules/home/state/home_state.dart';
-import 'package:portfolio/utils/dimens.dart';
-
-import '../contact/ui/contact_page_view.dart';
-import '../personal/ui/personal_widget_view.dart';
-import '../projects/ui/project_widget_view.dart';
-import '../techStack/ui/tech_stack_widget.dart';
-
-import 'package:portfolio/modules/theme/bloc/theme_bloc.dart';
-import 'package:portfolio/modules/theme/event/theme_event.dart';
+import 'package:portfolio/modules/home/ui/site_footer.dart';
+import 'package:portfolio/modules/home/ui/site_header.dart';
+import 'package:portfolio/modules/home/ui/widget_tree_loader.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final navigator = context.read<SectionNavigator>();
+    Widget anchor(SiteSection section, Widget child) =>
+        KeyedSubtree(key: navigator.keyFor(section), child: child);
+
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          context.read<ThemeBloc>().add(ThemeToggleEvent());
-        },
-        child: const Icon(Icons.brightness_6_outlined),
-      ),
-      body: BlocBuilder<HomeBloc, HomeState>(builder: (context, state) {
-        return ResponsiveWidget(child: (context, isMobile) {
-          var dimens = Dimensions(isMobile);
-          return Stack(
-            children: [
-              const BackgroundAnimationWidget(),
-              SingleChildScrollView(
-                child: SizedBox(
-                    width: double.infinity,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const PersonalWidgetView(),
-                        SizedBox(
-                          height: dimens.gapLarge,
-                        ),
-                        const TechStackWidgetView(),
-                        SizedBox(
-                          height: dimens.gapBig,
-                        ),
-                        const ProjectWidgetView(),
-                        SizedBox(
-                          height: dimens.gapBig,
-                        ),
-                        const ExpWidgetView(),
-                        SizedBox(
-                          height: dimens.gapBig,
-                        ),
-                        const EducationView(),
-                        SizedBox(
-                          height: dimens.gapBig,
-                        ),
-                        const ContactWidgetView()
-                      ],
-                    )),
-              ),
-              Visibility(
-                visible: state is LoadingHomeState,
-                child: Container(
-                  color: Theme.of(context).scaffoldBackgroundColor,
-                  child: Center(
-                    child: LoadingWidget(isMobile: isMobile),
-                  ),
+      body: Stack(
+        children: [
+          CustomScrollView(
+            slivers: [
+              const SiteHeader(),
+              // A Column rather than a lazy list, so every section is built
+              // and the navigator can scroll to any of them.
+              SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    anchor(SiteSection.top, const SizedBox.shrink()),
+                  ],
                 ),
-              )
+              ),
+              const SliverToBoxAdapter(child: SiteFooter()),
             ],
-          );
-        });
-      }),
+          ),
+          Positioned.fill(
+            child: BlocSelector<HomeBloc, HomeState, bool>(
+              selector: (state) => state.revealed,
+              builder: (context, revealed) => AnimatedSwitcher(
+                duration: const Duration(milliseconds: 450),
+                child: revealed
+                    ? const SizedBox.shrink()
+                    : const SizedBox.expand(child: WidgetTreeLoader()),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

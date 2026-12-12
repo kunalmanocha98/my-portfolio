@@ -1,67 +1,45 @@
+import 'package:portfolio/core/data/json_reader.dart';
+
 class EducationalResponse {
-  String? color;
-  List<EducationalDetails>? educationalDetails;
+  const EducationalResponse({required this.educationalDetails});
 
-  EducationalResponse({this.color, this.educationalDetails});
+  factory EducationalResponse.fromJson(Json json) => EducationalResponse(
+        educationalDetails:
+            readList(json, 'educationDetails', EducationalDetails.fromJson)
+              ..sort((a, b) => a.index.compareTo(b.index)),
+      );
 
-  EducationalResponse.fromJson(Map<String, dynamic> json) {
-    color = json['color'];
-    if (json['educationDetails'] != null) {
-      educationalDetails = [];
-      json['educationDetails'].forEach((v) {
-        educationalDetails!.add(EducationalDetails.fromJson(v));
-      });
-    }
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['color'] = color;
-    if (educationalDetails != null) {
-      data['educationDetails'] =
-          educationalDetails!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
+  final List<EducationalDetails> educationalDetails;
 }
 
 class EducationalDetails {
-  String? name;
-  String? summary;
-  String? institution;
-  String? location;
-  String? fromDate;
-  String? toDate;
-  int? index;
+  const EducationalDetails({
+    required this.index,
+    required this.name,
+    required this.institution,
+    required this.location,
+    required this.fromDate,
+    required this.toDate,
+    required this.summary,
+  });
 
-  EducationalDetails(
-      {this.name,
-        this.summary,
-        this.institution,
-        this.location,
-        this.fromDate,
-        this.toDate,
-        this.index});
+  factory EducationalDetails.fromJson(Json json) => EducationalDetails(
+        index: readInt(json, 'index'),
+        name: readString(json, 'name'),
+        institution: readString(json, 'institution'),
+        location: readString(json, 'location'),
+        fromDate: readString(json, 'fromDate'),
+        toDate: readString(json, 'toDate'),
+        summary: readString(json, 'summary'),
+      );
 
-  EducationalDetails.fromJson(Map<String, dynamic> json) {
-    name = json['name'];
-    summary = json['summary'];
-    institution = json['institution'];
-    location = json['location'];
-    fromDate = json['fromDate'];
-    toDate = json['toDate'];
-    index = json['index'];
-  }
+  final int index;
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['name'] = name;
-    data['summary'] = summary;
-    data['institution'] = institution;
-    data['location'] = location;
-    data['fromDate'] = fromDate;
-    data['toDate'] = toDate;
-    data['index'] = index;
-    return data;
-  }
+  /// Degree name.
+  final String name;
+  final String institution;
+  final String location;
+  final String fromDate;
+  final String toDate;
+  final String summary;
 }

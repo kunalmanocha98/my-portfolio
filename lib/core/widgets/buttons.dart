@@ -168,7 +168,7 @@ class TextLink extends StatelessWidget {
       child: Hoverable(
         cursor: SystemMouseCursors.click,
         builder: (context, hovered) {
-          final color = hovered ? c.accentText : c.text;
+          final color = hovered ? c.accentText : (style?.color ?? c.text);
           return GestureDetector(
             onTap: onTap,
             behavior: HitTestBehavior.opaque,
