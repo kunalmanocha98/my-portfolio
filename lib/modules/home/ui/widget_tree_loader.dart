@@ -171,8 +171,10 @@ class _TreeLine extends StatelessWidget {
             ),
           ),
           switch (step) {
-            LoadStep.done =>
-              Text('✓', style: style.copyWith(color: c.accentText)),
+            // An icon rather than a ✓ glyph: a glyph the loaded fonts lack
+            // makes the browser download a fallback font for it.
+            LoadStep.done => Icon(Icons.check_rounded,
+                size: style.fontSize, color: c.accentText),
             LoadStep.pending => _Pending(style: style.copyWith(color: c.muted)),
             LoadStep.failed => TextLink(
                 label: AppStrings.retry,

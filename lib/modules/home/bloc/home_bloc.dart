@@ -12,7 +12,7 @@ class HomeBloc extends Cubit<HomeState> {
   HomeBloc(
     this._sections, {
     required Future<void> fonts,
-    this.minimumDisplay = const Duration(milliseconds: 900),
+    this.minimumDisplay = const Duration(milliseconds: 500),
   }) : super(HomeState(steps: {
           for (final name in _sections.keys) name: LoadStep.pending
         })) {

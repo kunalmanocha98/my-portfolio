@@ -71,6 +71,10 @@ including every device tab and playground setting.
 ## Deploy
 
 ```bash
-flutter build web
+flutter build web --wasm
 firebase deploy --only hosting
 ```
+
+`--wasm` builds the page twice: WebAssembly with the skwasm renderer for
+Chrome and Edge, which scrolls without dropped frames, and JavaScript with
+CanvasKit for other browsers, which the loader picks automatically.

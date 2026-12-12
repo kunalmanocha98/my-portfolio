@@ -46,4 +46,29 @@ abstract final class AppType {
   static TextStyle roboto(double size,
           {FontWeight weight = FontWeight.w400, Color? color}) =>
       GoogleFonts.roboto(fontSize: size, fontWeight: weight, color: color);
+
+  /// Starts downloading the loader's font (JetBrains Mono); completes when
+  /// it is in, so the loader's first frame isn't drawn in a fallback font.
+  static Future<void> preloadLoaderFont() =>
+      GoogleFonts.pendingFonts([mono(16), mono(16, weight: FontWeight.w500)]);
+
+  /// Starts downloading every font the page shows before any interaction;
+  /// completes when they are in. Google Fonts otherwise starts each download
+  /// only when text first asks for it.
+  static Future<void> preload() => GoogleFonts.pendingFonts([
+        for (final w in [FontWeight.w500, FontWeight.w600])
+          display(16, weight: w),
+        for (final w in [FontWeight.w400, FontWeight.w500, FontWeight.w600])
+          body(16, weight: w),
+        mono(16),
+        mono(16, weight: FontWeight.w500),
+        logo(16),
+        for (final w in [
+          FontWeight.w400,
+          FontWeight.w500,
+          FontWeight.w600,
+          FontWeight.w700
+        ])
+          roboto(16, weight: w),
+      ]);
 }

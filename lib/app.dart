@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:portfolio/core/theme/app_typography.dart';
 import 'package:portfolio/core/data/content_repository.dart';
 import 'package:portfolio/core/data/firebase_paths.dart';
 import 'package:portfolio/core/inspect/inspect_cubit.dart';
@@ -77,8 +77,7 @@ class PortfolioApp extends StatelessWidget {
   final ContentRepositories content;
   final LinkService links;
 
-  /// Completes when the web fonts are in. Defaults to Google Fonts' pending
-  /// downloads.
+  /// Completes when the web fonts are in. Defaults to [AppType.preload].
   final Future<void> Function()? fonts;
 
   @override
@@ -112,7 +111,7 @@ class PortfolioApp extends StatelessWidget {
                 'Education': context.read<EducationBloc>(),
                 'Contact': context.read<ContactBloc>(),
               },
-              fonts: (fonts ?? GoogleFonts.pendingFonts)(),
+              fonts: (fonts ?? AppType.preload)(),
             ),
           ),
         ],
