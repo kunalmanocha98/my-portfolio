@@ -79,6 +79,13 @@ const backupFile = path.join(here, `backup-${stamp}.json`);
 writeFileSync(backupFile, JSON.stringify(current, null, 2));
 console.log(`Backed up ${Object.keys(current).length} documents to ${path.relative(root, backupFile)}\n`);
 
+// Firestore returns map keys sorted, so compare with keys in a fixed order.
+const canonical = (v) =>
+  Array.isArray(v) ? v.map(canonical)
+  : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canonical(v[k])]))
+  : v;
+const same = (a, b) => JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
+
 const next = {};
 for (const [docPath, fields] of Object.entries(content)) {
   const old = current[docPath] || {};
@@ -91,7 +98,7 @@ for (const [docPath, fields] of Object.entries(content)) {
   for (const key of [...keys].sort()) {
     if (!(key in old)) lines.push(`  + ${key}`);
     else if (!(key in merged)) lines.push(`  - ${key}`);
-    else if (JSON.stringify(old[key]) !== JSON.stringify(merged[key])) lines.push(`  ~ ${key}`);
+    else if (!same(old[key], merged[key])) lines.push(`  ~ ${key}`);
   }
   console.log(`${docPath}${current[docPath] ? '' : ' (new document)'}`);
   console.log(lines.length ? lines.join('\n') : '  (no changes)');
