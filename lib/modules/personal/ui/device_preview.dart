@@ -32,35 +32,15 @@ class DevicePreview extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Semantics(
+          PillGroup(
             label: 'Platform',
-            container: true,
-            child: Container(
-              padding: const EdgeInsets.all(4),
-              decoration: ShapeDecoration(
-                color: c.surface,
-                shape: StadiumBorder(side: BorderSide(color: c.line)),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (final (platform, label) in const [
-                    (DevicePlatform.android, 'Android'),
-                    (DevicePlatform.ios, 'iOS'),
-                  ]) ...[
-                    if (platform == DevicePlatform.ios)
-                      const SizedBox(width: 4),
-                    ChoicePill(
-                      label: label,
-                      selected: state.platform == platform,
-                      bordered: false,
-                      height: 40,
-                      onTap: () => cubit.showPlatform(platform),
-                    ),
-                  ],
-                ],
-              ),
-            ),
+            height: 40,
+            options: const [
+              (DevicePlatform.android, 'Android'),
+              (DevicePlatform.ios, 'iOS'),
+            ],
+            selected: state.platform,
+            onSelected: cubit.showPlatform,
           ),
           const SizedBox(height: 16),
           // Scales down as a picture would on screens narrower than the phone.

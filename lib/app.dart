@@ -21,6 +21,7 @@ import 'package:portfolio/modules/home/home_page.dart';
 import 'package:portfolio/modules/personal/bloc/device_preview_cubit.dart';
 import 'package:portfolio/modules/personal/bloc/personal_bloc.dart';
 import 'package:portfolio/modules/personal/model/personal_detail_model.dart';
+import 'package:portfolio/modules/playground/bloc/playground_cubit.dart';
 import 'package:portfolio/modules/projects/bloc/project_bloc.dart';
 import 'package:portfolio/modules/projects/bloc/project_selection_cubit.dart';
 import 'package:portfolio/modules/projects/models/project_model.dart';
@@ -100,6 +101,7 @@ class PortfolioApp extends StatelessWidget {
           BlocProvider(create: (_) => ProjectSelectionCubit()),
           BlocProvider(create: (_) => RoleExpansionCubit()),
           BlocProvider(create: (_) => DevicePreviewCubit()),
+          BlocProvider(create: (_) => PlaygroundCubit()),
           BlocProvider(
             create: (context) => HomeBloc(
               {

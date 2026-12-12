@@ -120,9 +120,7 @@ class ChoicePill extends StatelessWidget {
             decoration: ShapeDecoration(
               color: selected ? c.text : Colors.transparent,
               shape: StadiumBorder(
-                  side: bordered
-                      ? BorderSide(color: c.line)
-                      : BorderSide.none),
+                  side: bordered ? BorderSide(color: c.line) : BorderSide.none),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -179,9 +177,9 @@ class TextLink extends StatelessWidget {
                 children: [
                   Flexible(
                     child: Text(label,
-                        style: (style ??
-                                AppType.body(14, weight: FontWeight.w600))
-                            .copyWith(color: color)),
+                        style:
+                            (style ?? AppType.body(14, weight: FontWeight.w600))
+                                .copyWith(color: color)),
                   ),
                   if (icon != null) ...[
                     const SizedBox(width: 6),
@@ -222,6 +220,57 @@ class CircleIconButton extends StatelessWidget {
         backgroundColor: c.surface,
         foregroundColor: c.text,
         side: BorderSide(color: c.line),
+      ),
+    );
+  }
+}
+
+/// A row of [ChoicePill]s in one rounded track, for picking one of a few
+/// options (platform, playground tab).
+class PillGroup<T> extends StatelessWidget {
+  const PillGroup({
+    super.key,
+    required this.label,
+    required this.options,
+    required this.selected,
+    required this.onSelected,
+    this.height = 44,
+  });
+
+  /// What the group chooses, for screen readers.
+  final String label;
+  final List<(T, String)> options;
+  final T selected;
+  final ValueChanged<T> onSelected;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = PortfolioColors.of(context);
+    return Semantics(
+      label: label,
+      container: true,
+      child: Container(
+        padding: const EdgeInsets.all(4),
+        decoration: ShapeDecoration(
+          color: c.surface,
+          shape: StadiumBorder(side: BorderSide(color: c.line)),
+        ),
+        // Wraps rather than overflows on a narrow screen or at large text.
+        child: Wrap(
+          spacing: 4,
+          runSpacing: 4,
+          children: [
+            for (final (value, text) in options)
+              ChoicePill(
+                label: text,
+                selected: value == selected,
+                bordered: false,
+                height: height,
+                onTap: () => onSelected(value),
+              ),
+          ],
+        ),
       ),
     );
   }

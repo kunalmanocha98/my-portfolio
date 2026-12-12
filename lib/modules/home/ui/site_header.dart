@@ -109,8 +109,9 @@ class _SiteHeaderState extends State<SiteHeader> {
                       icon: dark
                           ? Icons.light_mode_outlined
                           : Icons.dark_mode_outlined,
-                      tooltip:
-                          dark ? 'Switch to light theme' : 'Switch to dark theme',
+                      tooltip: dark
+                          ? 'Switch to light theme'
+                          : 'Switch to dark theme',
                       onPressed: () => context
                           .read<ThemeBloc>()
                           .add(const ThemeToggleEvent()),
@@ -201,7 +202,8 @@ class _InspectButton extends StatelessWidget {
               if (showLabel) ...[
                 const SizedBox(width: 8),
                 Text(AppStrings.inspect,
-                    style: AppType.body(14, weight: FontWeight.w600, color: fg)),
+                    style:
+                        AppType.body(14, weight: FontWeight.w600, color: fg)),
               ],
             ],
           ),

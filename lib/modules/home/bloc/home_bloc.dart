@@ -13,8 +13,9 @@ class HomeBloc extends Cubit<HomeState> {
     this._sections, {
     required Future<void> fonts,
     this.minimumDisplay = const Duration(milliseconds: 900),
-  }) : super(HomeState(
-            steps: {for (final name in _sections.keys) name: LoadStep.pending})) {
+  }) : super(HomeState(steps: {
+          for (final name in _sections.keys) name: LoadStep.pending
+        })) {
     _shownAt = DateTime.now();
     for (final MapEntry(key: name, value: cubit) in _sections.entries) {
       _apply(name, cubit.state);

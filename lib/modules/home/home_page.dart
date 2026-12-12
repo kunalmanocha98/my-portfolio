@@ -11,6 +11,7 @@ import 'package:portfolio/modules/experience/ui/experience_section.dart';
 import 'package:portfolio/modules/education/ui/education_section.dart';
 import 'package:portfolio/modules/contact/ui/contact_section.dart';
 import 'package:portfolio/modules/home/ui/site_footer.dart';
+import 'package:portfolio/modules/playground/ui/playground_section.dart';
 import 'package:portfolio/modules/home/ui/site_header.dart';
 import 'package:portfolio/modules/home/ui/widget_tree_loader.dart';
 
@@ -39,6 +40,7 @@ class HomePage extends StatelessWidget {
                     const TechMarquee(),
                     anchor(SiteSection.build, const CapabilitiesSection()),
                     anchor(SiteSection.work, const ProjectsSection()),
+                    anchor(SiteSection.playground, const PlaygroundSection()),
                     anchor(SiteSection.experience, const ExperienceSection()),
                     anchor(SiteSection.education, const EducationSection()),
                     anchor(SiteSection.contact, const ContactSection()),

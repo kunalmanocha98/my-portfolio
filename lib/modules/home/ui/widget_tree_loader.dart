@@ -78,8 +78,7 @@ class _WidgetTreeLoaderState extends State<WidgetTreeLoader>
                       _Appear(
                         animation: CurvedAnimation(
                           parent: _build,
-                          curve: Interval(
-                              (i / lines.length) * 0.85,
+                          curve: Interval((i / lines.length) * 0.85,
                               (i / lines.length) * 0.85 + 0.15,
                               curve: Curves.easeOut),
                         ),
