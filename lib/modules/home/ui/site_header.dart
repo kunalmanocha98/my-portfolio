@@ -77,23 +77,27 @@ class _SiteHeaderState extends State<SiteHeader> {
                   children: [
                     // The logo gives way first when the bar is tight, e.g. at
                     // large text sizes on a phone.
-                    Flexible(
-                      child: Semantics(
-                        link: true,
-                        label: '${AppStrings.appName}, back to top',
-                        child: InkWell(
-                          onTap: () => go(SiteSection.top),
-                          borderRadius: BorderRadius.circular(6),
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
-                            child: Text(AppStrings.appName,
-                                style: AppType.logo(32, color: c.text)),
+                    // Takes the free space, so the controls sit at the right
+                    // edge; shrinks before they overflow.
+                    Expanded(
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Semantics(
+                          link: true,
+                          label: '${AppStrings.appName}, back to top',
+                          child: InkWell(
+                            onTap: () => go(SiteSection.top),
+                            borderRadius: BorderRadius.circular(6),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Text(AppStrings.appName,
+                                  style: AppType.logo(32, color: c.text)),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                    const Spacer(),
                     if (!compact) ...[
                       for (final (label, section) in _navTargets)
                         Padding(

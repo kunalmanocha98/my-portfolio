@@ -35,6 +35,26 @@ void main() {
     });
   }
 
+  // The test font draws every glyph 1em wide; at half scale the logo is
+  // narrower than the room it has, as with the real font.
+  testWidgets('header controls line up with the content edge', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 0.5;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(PortfolioApp(
+      content: seededRepositories(),
+      links: const LinkService(),
+      fonts: () async {},
+    ));
+    await tester.pump(const Duration(seconds: 2));
+
+    final contentRight = 1440 - tester.getRect(find.text('Toolbox')).left;
+    final toggle = tester.getRect(find.byType(IconButton).last);
+    expect(toggle.right, closeTo(contentRight, 4));
+  });
+
   testWidgets('every device tab lays out on both platforms', (tester) async {
     tester.view.physicalSize = const Size(1440, 1000);
     tester.view.devicePixelRatio = 1;
