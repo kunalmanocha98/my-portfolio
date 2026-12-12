@@ -9,6 +9,7 @@ import 'package:portfolio/modules/techStack/ui/capabilities_section.dart';
 import 'package:portfolio/modules/projects/ui/projects_section.dart';
 import 'package:portfolio/modules/experience/ui/experience_section.dart';
 import 'package:portfolio/modules/education/ui/education_section.dart';
+import 'package:portfolio/modules/contact/ui/contact_section.dart';
 import 'package:portfolio/modules/home/ui/site_footer.dart';
 import 'package:portfolio/modules/home/ui/site_header.dart';
 import 'package:portfolio/modules/home/ui/widget_tree_loader.dart';
@@ -40,6 +41,7 @@ class HomePage extends StatelessWidget {
                     anchor(SiteSection.work, const ProjectsSection()),
                     anchor(SiteSection.experience, const ExperienceSection()),
                     anchor(SiteSection.education, const EducationSection()),
+                    anchor(SiteSection.contact, const ContactSection()),
                   ],
                 ),
               ),
