@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,6 +14,12 @@ import 'fakes.dart';
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+
+  // Hosting serves index.html for a missing file, so a missing CV would
+  // open the site again instead of failing.
+  test('the CV that Download CV opens ships with the site', () {
+    expect(File('web/${LinkService.cvFile}').existsSync(), isTrue);
+  });
 
   // The design's three boards: phone, tablet, desktop.
   for (final width in [390.0, 834.0, 1440.0]) {
@@ -36,6 +44,7 @@ void main() {
 
       expect(find.text('Get in touch'), findsWidgets);
       expect(find.text('Toolbox'), findsOneWidget);
+      expect(find.text('Download CV'), findsNWidgets(2)); // hero, contact
       expect(find.text('Experience'), findsWidgets);
       expect(tester.takeException(), isNull);
     });

@@ -1,8 +1,8 @@
 # kunalmanocha.com
 
 Source of my portfolio site, a Flutter web app. The text lives in Cloud
-Firestore, the CV in Firebase Storage, and the site is served by Firebase
-Hosting.
+Firestore; the site and the CV (`web/Kunal-Manocha-CV.pdf`) are served by
+Firebase Hosting.
 
 ## Run
 

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:portfolio/core/layout/breakpoints.dart';
 import 'package:portfolio/core/services/link_service.dart';
-import 'package:portfolio/core/state/content_state.dart';
 import 'package:portfolio/core/strings.dart';
 import 'package:portfolio/core/theme/app_typography.dart';
 import 'package:portfolio/core/theme/portfolio_colors.dart';
@@ -14,8 +13,6 @@ import 'package:portfolio/core/widgets/page_section.dart';
 import 'package:portfolio/core/widgets/surface_card.dart';
 import 'package:portfolio/modules/contact/bloc/contact_bloc.dart';
 import 'package:portfolio/modules/contact/model/contact_model.dart';
-import 'package:portfolio/modules/personal/bloc/personal_bloc.dart';
-import 'package:portfolio/modules/personal/model/personal_detail_model.dart';
 
 /// Email, CV, socials, and a form that opens the visitor's mail app. Nothing
 /// is sent or stored by the site.
@@ -87,10 +84,6 @@ class _DetailsState extends State<_Details> {
   Widget build(BuildContext context) {
     final c = PortfolioColors.of(context);
     final links = context.read<LinkService>();
-    final personal = context.watch<PersonalBloc>().state;
-    final cv = personal is ContentLoaded<PersonalDetailsResponse>
-        ? personal.data.cv
-        : null;
     final email = widget.contact.email;
 
     return Column(
@@ -130,13 +123,12 @@ class _DetailsState extends State<_Details> {
               },
               onPressed: _copy,
             ),
-            if (cv != null)
-              PillButton(
-                label: AppStrings.downloadCV,
-                icon: Icons.download,
-                variant: PillVariant.ghost,
-                onPressed: () => links.openCv(cv.cvPath),
-              ),
+            PillButton(
+              label: AppStrings.downloadCV,
+              icon: Icons.download,
+              variant: PillVariant.ghost,
+              onPressed: links.openCv,
+            ),
           ],
         ),
         const SizedBox(height: 24),

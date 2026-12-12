@@ -66,7 +66,6 @@ class _Intro extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = PortfolioColors.of(context);
     final links = context.read<LinkService>();
-    final cv = personal.cv;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -104,13 +103,12 @@ class _Intro extends StatelessWidget {
                   SiteSection.contact,
                   animate: !context.reduceMotion),
             ),
-            if (cv != null)
-              PillButton(
-                label: AppStrings.downloadCV,
-                icon: Icons.download,
-                variant: PillVariant.ghost,
-                onPressed: () => links.openCv(cv.cvPath),
-              ),
+            PillButton(
+              label: AppStrings.downloadCV,
+              icon: Icons.download,
+              variant: PillVariant.ghost,
+              onPressed: links.openCv,
+            ),
           ],
         ),
         const SizedBox(height: 26),

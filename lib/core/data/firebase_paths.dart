@@ -12,7 +12,4 @@ abstract final class FirebasePaths {
       (collection: 'Experience', document: 'relevantExperience');
   static const DocPath education =
       (collection: 'Education', document: 'educationalDetails');
-
-  /// Firebase Storage folder that holds the CV.
-  static const String cvFolder = 'CV';
 }

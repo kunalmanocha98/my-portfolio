@@ -18,9 +18,6 @@ const project = JSON.parse(readFileSync(path.join(root, '.firebaserc'))).project
 const content = JSON.parse(readFileSync(path.join(here, 'content.json')));
 const write = process.argv.includes('--write');
 
-// Fields the new content does not carry but must survive the rewrite.
-const preserve = { 'Profile/Personal': ['cv'] };
-
 const fail = (message) => {
   console.error(message);
   process.exit(1);
@@ -90,7 +87,6 @@ const next = {};
 for (const [docPath, fields] of Object.entries(content)) {
   const old = current[docPath] || {};
   const merged = { ...fields };
-  for (const key of preserve[docPath] || []) if (key in old) merged[key] = old[key];
   next[docPath] = merged;
 
   const keys = new Set([...Object.keys(old), ...Object.keys(merged)]);

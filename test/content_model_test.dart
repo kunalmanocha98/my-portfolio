@@ -53,7 +53,6 @@ void main() {
     final p = PersonalDetailsResponse.fromJson({'name': 42, 'stats': 'x'});
     expect(p.name, '');
     expect(p.stats, isEmpty);
-    expect(p.cv, isNull);
     expect(ProjectsResponse.fromJson({}).projects, isEmpty);
     expect(ExperienceResponse.fromJson({}).firstYear, '');
   });

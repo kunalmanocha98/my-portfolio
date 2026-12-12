@@ -15,7 +15,6 @@ class PersonalDetailsResponse {
     required this.currentRole,
     required this.platforms,
     required this.chat,
-    this.cv,
   });
 
   factory PersonalDetailsResponse.fromJson(Json json) =>
@@ -31,7 +30,6 @@ class PersonalDetailsResponse {
         currentRole: CurrentRole.fromJson(readMap(json, 'currentRole')),
         platforms: readString(json, 'platforms'),
         chat: ChatScript.fromJson(readMap(json, 'chat')),
-        cv: json['cv'] is Map ? Cv.fromJson(readMap(json, 'cv')) : null,
       );
 
   final String name;
@@ -45,7 +43,6 @@ class PersonalDetailsResponse {
   final CurrentRole currentRole;
   final String platforms;
   final ChatScript chat;
-  final Cv? cv;
 
   /// "KM" for "Kunal Manocha".
   String get initials => name
@@ -54,16 +51,6 @@ class PersonalDetailsResponse {
       .take(2)
       .map((part) => part[0].toUpperCase())
       .join();
-}
-
-class Cv {
-  const Cv({required this.cvPath, required this.cvName});
-
-  factory Cv.fromJson(Json json) => Cv(
-      cvPath: readString(json, 'cvPath'), cvName: readString(json, 'cvName'));
-
-  final String cvPath;
-  final String cvName;
 }
 
 class CurrentRole {
