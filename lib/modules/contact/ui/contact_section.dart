@@ -24,7 +24,7 @@ class ContactSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => PageSection(
-        inspectLabel: 'Form → TextField',
+        inspectLabel: 'AutofillGroup → TextField',
         top: context.fluid(32, 4, 48),
         child: ContentBuilder<ContactBloc, ContactResponse>(
           builder: (context, contact) => SurfaceCard(

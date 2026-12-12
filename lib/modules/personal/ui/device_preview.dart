@@ -28,7 +28,7 @@ class DevicePreview extends StatelessWidget {
     final state = context.watch<DevicePreviewCubit>().state;
     final cubit = context.read<DevicePreviewCubit>();
     return InspectFrame(
-      label: 'switch (platform) → Material 3 | Cupertino chrome',
+      label: 'Stack → Column(appBar, switch (tab), navBar)',
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

@@ -14,7 +14,7 @@ abstract final class AppStrings {
       'The phone here is a working demo. Switch between Android and iOS, tap '
       'the tabs, ask it a question, or open the profile.';
   static const String demoCaption =
-      'One widget tree: Material 3 on Android, Cupertino on iOS.';
+      'One widget tree, styled for Android or for iOS.';
 
   static const String capabilitiesEyebrow = '01 · Capabilities';
   static const String capabilitiesTitle = 'What I build';
