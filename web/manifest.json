@@ -1,12 +1,11 @@
 {
-    "name": "portfolio",
-    "short_name": "portfolio",
+    "name": "Kunal Manocha",
+    "short_name": "Kunal Manocha",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "This is portfolio application",
-    "orientation": "portrait-primary",
+    "background_color": "#0C0D0E",
+    "theme_color": "#0C0D0E",
+    "description": "Kunal Manocha, Flutter engineer.",
     "prefer_related_applications": false,
     "icons": [
         {
