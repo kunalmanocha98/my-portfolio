@@ -28,8 +28,10 @@ void main() {
       ..setDirection(Axis.vertical)
       ..setMain(MainAxisAlignment.spaceEvenly);
     code = playgroundCode(cubit.state, dark: true, seed: Seed.lime);
-    expect(codeText(code.lines),
-        startsWith('Column(\n  mainAxisAlignment: MainAxisAlignment.spaceEvenly'));
+    expect(
+        codeText(code.lines),
+        startsWith(
+            'Column(\n  mainAxisAlignment: MainAxisAlignment.spaceEvenly'));
 
     cubit.showTab(PlaygroundTab.theme);
     code = playgroundCode(cubit.state, dark: false, seed: Seed.sky);
@@ -91,8 +93,7 @@ void main() {
         .textSpan!
         .toPlainText();
     expect(code, contains('0xFFFF8A65'));
-    expect(
-        tester.element(find.text('Animation')).read<ThemeBloc>().state.seed,
+    expect(tester.element(find.text('Animation')).read<ThemeBloc>().state.seed,
         Seed.coral);
     expect(tester.takeException(), isNull);
   });

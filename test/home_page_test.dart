@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -59,6 +60,44 @@ void main() {
     final toggle = tester.getRect(find.byType(IconButton).last);
     expect(toggle.right, closeTo(contentRight, 4));
   });
+
+  // A browser can refuse the clipboard write; the button must say so
+  // instead of claiming it copied.
+  for (final refused in [false, true]) {
+    testWidgets(
+        'Copy email when the browser ${refused ? 'refuses' : 'allows'}'
+        ' the write', (tester) async {
+      tester.view.physicalSize = const Size(1440, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (refused && call.method == 'Clipboard.setData') {
+          throw PlatformException(code: 'copy_fail');
+        }
+        return null;
+      });
+      addTearDown(() => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null));
+
+      await tester.pumpWidget(PortfolioApp(
+        content: seededRepositories(),
+        links: const LinkService(),
+        fonts: () async {},
+      ));
+      await tester.pump(const Duration(seconds: 2));
+
+      final button = find.text('Copy email');
+      await tester.ensureVisible(button);
+      await tester.pump();
+      await tester.tap(button);
+      await tester.pump();
+
+      expect(find.text(refused ? "Couldn't copy" : 'Copied'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text('Copy email'), findsOneWidget);
+    });
+  }
 
   testWidgets('every device tab lays out on both platforms', (tester) async {
     tester.view.physicalSize = const Size(1440, 1000);

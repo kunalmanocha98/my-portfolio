@@ -40,6 +40,7 @@ abstract final class AppStrings {
   static const String contactEyebrow = '06 · Contact';
   static const String copyEmail = 'Copy email';
   static const String copied = 'Copied';
+  static const String copyFailed = "Couldn't copy";
   static const String writeMessage = 'Write a message';
   static const String yourName = 'Your name';
   static const String whatBuilding = 'What are you building?';

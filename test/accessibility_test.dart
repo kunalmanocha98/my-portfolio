@@ -16,8 +16,7 @@ void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   for (final mode in [ThemeMode.dark, ThemeMode.light]) {
-    testWidgets('every tap target has a label ($mode)',
-        (tester) async {
+    testWidgets('every tap target has a label ($mode)', (tester) async {
       final handle = tester.ensureSemantics();
       tester.view.physicalSize = const Size(1440, 6000);
       tester.view.devicePixelRatio = 1;

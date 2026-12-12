@@ -631,7 +631,8 @@ class _CodePanelState extends State<_CodePanel> {
     TokenKind.punctuation: Color(0xFF8B93A1),
   };
 
-  bool _copied = false;
+  /// Null until a copy is tried, then whether it worked, for 1.8 s.
+  bool? _copied;
   Timer? _reset;
 
   @override
@@ -641,12 +642,12 @@ class _CodePanelState extends State<_CodePanel> {
   }
 
   Future<void> _copy(String text) async {
-    await context.read<LinkService>().copy(text);
+    final ok = await context.read<LinkService>().copy(text);
     if (!mounted) return;
-    setState(() => _copied = true);
+    setState(() => _copied = ok);
     _reset?.cancel();
     _reset = Timer(const Duration(milliseconds: 1800),
-        () => mounted ? setState(() => _copied = false) : null);
+        () => mounted ? setState(() => _copied = null) : null);
   }
 
   @override
@@ -701,7 +702,12 @@ class _CodePanelState extends State<_CodePanel> {
                         side: const BorderSide(color: Color(0xFF2E333A)),
                       ),
                     ),
-                    child: Text(_copied ? 'Copied' : 'Copy',
+                    child: Text(
+                        switch (_copied) {
+                          true => AppStrings.copied,
+                          false => AppStrings.copyFailed,
+                          null => 'Copy',
+                        },
                         style:
                             AppType.mono(12, color: const Color(0xFFE6E1D6))),
                   ),

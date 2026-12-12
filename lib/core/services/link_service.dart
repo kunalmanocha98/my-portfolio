@@ -27,8 +27,16 @@ class LinkService {
   Future<void> email(String to, {String subject = '', String body = ''}) =>
       launchUrl(mailto(to, subject: subject, body: body));
 
-  Future<void> copy(String text) =>
-      Clipboard.setData(ClipboardData(text: text));
+  /// Whether [text] reached the clipboard. Browsers can refuse the write
+  /// (no permission, page not focused), which Flutter reports by throwing.
+  Future<bool> copy(String text) async {
+    try {
+      await Clipboard.setData(ClipboardData(text: text));
+      return true;
+    } on PlatformException {
+      return false;
+    }
+  }
 
   /// `Uri(queryParameters:)` encodes spaces as '+', which mail apps show
   /// literally, so the query is percent-encoded by hand.

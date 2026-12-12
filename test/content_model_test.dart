@@ -37,8 +37,8 @@ void main() {
 
     // "See role" links point at roles that exist.
     final indexes = roles.experiences.map((e) => e.index).toSet();
-    expect(tech.capabilities.every((c) => indexes.contains(c.roleIndex)),
-        isTrue);
+    expect(
+        tech.capabilities.every((c) => indexes.contains(c.roleIndex)), isTrue);
 
     expect(
         EducationalResponse.fromJson(doc('Education/educationalDetails'))

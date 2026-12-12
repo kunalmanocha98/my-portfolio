@@ -64,7 +64,8 @@ class _Details extends StatefulWidget {
 }
 
 class _DetailsState extends State<_Details> {
-  bool _copied = false;
+  /// Null until a copy is tried, then whether it worked, for 1.8 s.
+  bool? _copied;
   Timer? _reset;
 
   @override
@@ -74,12 +75,12 @@ class _DetailsState extends State<_Details> {
   }
 
   Future<void> _copy() async {
-    await context.read<LinkService>().copy(widget.contact.email);
+    final ok = await context.read<LinkService>().copy(widget.contact.email);
     if (!mounted) return;
-    setState(() => _copied = true);
+    setState(() => _copied = ok);
     _reset?.cancel();
     _reset = Timer(const Duration(milliseconds: 1800),
-        () => mounted ? setState(() => _copied = false) : null);
+        () => mounted ? setState(() => _copied = null) : null);
   }
 
   @override
@@ -117,8 +118,16 @@ class _DetailsState extends State<_Details> {
           runSpacing: 12,
           children: [
             PillButton(
-              label: _copied ? AppStrings.copied : AppStrings.copyEmail,
-              icon: _copied ? Icons.check : Icons.content_copy,
+              label: switch (_copied) {
+                true => AppStrings.copied,
+                false => AppStrings.copyFailed,
+                null => AppStrings.copyEmail,
+              },
+              icon: switch (_copied) {
+                true => Icons.check,
+                false => Icons.error_outline,
+                null => Icons.content_copy,
+              },
               onPressed: _copy,
             ),
             if (cv != null)
